@@ -26,7 +26,7 @@
 <main>
   <img src="logo-still.svg" alt="" width="56" height="56" style="display:block;margin:0 auto">
   <h1>Gringotts privacy</h1>
-  <p class="lead">Last updated 22 November 2026</p>
+  <p class="lead">Last updated 2 December 2026</p>
 
   <div class="step">
     <h2>In short</h2>
@@ -53,8 +53,8 @@
     <p class="muted">In Google's words, and what Gringotts does with each.</p>
     <table class="perm">
       <tr><td>Your Google Sheets</td><td>keeps your expenses in your own sheet</td></tr>
-      <tr><td>Your Google Drive</td><td>a weekly backup of that sheet, and your card statements, in your own Drive</td></tr>
-      <tr><td>Gmail: read, send and delete</td><td>searches only for your card statement emails, reads them, and files them, and its own morning email, under a label. It never deletes or sends anything from Gmail</td></tr>
+      <tr><td>Your Google Drive</td><td>a weekly backup of that sheet, your card statements, copies of your bills, and office claim folders if you use them, all in your own Drive</td></tr>
+      <tr><td>Gmail: read, send and delete</td><td>searches only for: your card and bank statement emails; your banks' transaction alert emails, to catch a spend whose SMS didn't arrive; bills and receipts from the shops and services you pay (rides, food, shopping, travel, phone bills), to show what a spend was; for an office claim, emails with that spend's amount; and its own morning email. It reads those, files statements and its own emails under labels, and saves bill PDFs to your Drive. It never deletes or sends anything from Gmail. (Google offers no narrower permission for an app that files emails under labels.)</td></tr>
       <tr><td>Send email as you</td><td>your morning summary, from you to you</td></tr>
       <tr><td>Connect to an external service</td><td>receives your bank SMS from your phone, and reads the public Gringotts release note for updates</td></tr>
       <tr><td>Run when you are not there</td><td>the morning summary, the nightly checks and the daily update</td></tr>
@@ -69,19 +69,24 @@
     <h2>What leaves your account</h2>
     <ul>
       <li><b>Feedback you choose to send</b> (Settings › Send feedback) goes to a Google Form read by the person who shared Gringotts. Only what you type is sent.</li>
-      <li>Nothing else. No usage data, no crash reports, no copies of your entries.</li>
+      <li><b>Reminding a friend on WhatsApp</b> (Friends › Remind) opens WhatsApp with a message you can change. Nothing is sent unless you send it.</li>
+      <li><b>Tools for PDFs and spreadsheets</b> are downloaded from public code sites (jsDelivr and SheetJS) when you open a statement, a bill or the month pack. Only the tool comes in, and each is checked against a fingerprint before it runs. Your files are read on your own device; nothing is sent to those sites.</li>
+      <li><b>The setup page</b> runs as you, but it is published by the person who shared Gringotts, so Google shows them that it ran and whether it worked. It records no details of your data or files.</li>
+      <li>Nothing else: no usage data, no analytics, no copies of your entries.</li>
     </ul>
   </div>
 
   <div class="step">
     <h2>Updates</h2>
-    <p>Once a day, the Gringotts setup app (running as you) checks the public release note and, if there is a new version, moves your app to it. An update only brings new app code. It never sends your data anywhere, and the person who publishes updates cannot see your sheet. A release that needs a new permission waits until you allow it.</p>
+    <p>Once a day, the Gringotts setup app (running as you) checks the public release note and, if there is a new version, moves your app to it. An update only brings new app code. It never sends your data anywhere, and the person who publishes updates cannot see your sheet. A release that needs a new permission waits until you allow it. If an updated app doesn’t answer, it is moved back to the version you had.</p>
   </div>
 
   <div class="step">
-    <h2>Removing access, and deleting everything</h2>
+    <h2>Withdrawing your consent, and deleting everything</h2>
+    <p>You can withdraw your consent at any time, without giving a reason.</p>
     <ul>
-      <li><b>Remove access:</b> Google Account › Security › "Your connections to third-party apps & services" › remove each Gringotts entry (there can be two: the setup page and your own app). Gringotts stops at once.</li>
+      <li><b>Remove access:</b> Google Account › Security › "Your connections to third-party apps & services" › remove each Gringotts entry (there can be two: the setup page and your own app). Gringotts stops at once: no more reading of Gmail, morning emails or updates. Your sheet stays yours, untouched.</li>
+      <li><b>Stop your phone sending SMS:</b> in MacroDroid, delete the Gringotts macros.</li>
       <li><b>Delete everything:</b> delete the "Gringotts" sheet from your Drive (the app inside it goes with it), then empty your Drive bin. Nothing is kept anywhere else.</li>
     </ul>
   </div>

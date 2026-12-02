@@ -335,6 +335,8 @@
     history.replaceState(null, '', location.pathname + location.search);
     var ph = ''; try { ph = decodeURIComponent(m[2]); } catch (e) { return; }
     if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec\?phone=1$/.test(ph)) return;
+    // Review 25 (#81): a link never replaces this phone's key without asking
+    if (trust && (trust.k !== m[1] || trust.ph !== ph) && !confirm('Replace the vault key saved on this phone?')) return;
     trust = { k: m[1], ph: ph };
     try { localStorage.setItem(TKEY, JSON.stringify(trust)); } catch (e) {}
   })();
@@ -440,12 +442,20 @@
     else if (apple && !trust) later(function () { mark('whole page'); location.replace(withScreen(link, asked())); }, MIN);   // a trusted phone opens full screen below
     else {
       // The app says it is ready once Home has drawn its figures. Only a message of that type from Google's app pages counts.
+      // Review 25 (#81): a message counts only from Google's app pages inside this page's own app frame (any other
+      // googleusercontent.com page, in another tab or frame, is ignored)
+      var fromApp = function (e) {
+        if (!/^https:\/\/([a-z0-9-]+\.)*googleusercontent\.com$/.test(e.origin) || !e.data || !fr) return false;
+        for (var w = e.source, i = 0; w && i < 5; i++) { if (w === fr.contentWindow) return true; try { if (w === w.parent) return false; w = w.parent; } catch (x) { return false; } }
+        return false;
+      };
       addEventListener('message', function (e) {
-        if (/^https:\/\/([a-z0-9-]+\.)*googleusercontent\.com$/.test(e.origin) && e.data && e.data.type === 'gringotts-ready') ready('message');
-        if (/^https:\/\/([a-z0-9-]+\.)*googleusercontent\.com$/.test(e.origin) && e.data && e.data.type === 'gringotts-patronus' && typeof e.data.k === 'string') patSave(e.data.k);
+        if (!fromApp(e)) return;
+        if (e.data.type === 'gringotts-ready') ready('message');
+        if (e.data.type === 'gringotts-patronus' && typeof e.data.k === 'string') patSave(e.data.k);
         // v7.40: a trusted phone: the key only to Google's page that asks; a removed key → back to signing in
-        if (trust && apple && /^https:\/\/([a-z0-9-]+\.)*googleusercontent\.com$/.test(e.origin) && e.data && e.data.type === 'gringotts-key?' && e.source) e.source.postMessage({ type: 'gringotts-key', key: trust.k }, e.origin);
-        if (trust && /^https:\/\/([a-z0-9-]+\.)*googleusercontent\.com$/.test(e.origin) && e.data && e.data.type === 'gringotts-untrusted') { try { localStorage.removeItem(TKEY); } catch (x) {} location.replace(location.pathname + location.search); }
+        if (trust && apple && e.data.type === 'gringotts-key?' && e.source) e.source.postMessage({ type: 'gringotts-key', key: trust.k }, e.origin);
+        if (trust && e.data.type === 'gringotts-untrusted') { try { localStorage.removeItem(TKEY); } catch (x) {} location.replace(location.pathname + location.search); }
       });
       var fr = document.createElement('iframe');
       fr.src = withScreen(trust && apple ? trust.ph : link, asked()); fr.title = 'Gringotts';
@@ -455,7 +465,7 @@
       // v7.40.3 (22 Nov Incognito test): a browser that blocks Google's cookies inside a frame (Incognito, Safari, Brave)
       // gets Google's "401 malformed" page instead of the app. No ready signal 8 s after the frame loads: offer the whole page.
       var cameIn = false, wb = null;
-      addEventListener('message', function (e) { if (/^https:\/\/([a-z0-9-]+\.)*googleusercontent\.com$/.test(e.origin) && e.data && e.data.type === 'gringotts-ready') { cameIn = true; if (wb) wb.remove(); } });
+      addEventListener('message', function (e) { if (fromApp(e) && e.data.type === 'gringotts-ready') { cameIn = true; if (wb) wb.remove(); } });
       fr.addEventListener('load', function () { setTimeout(function () {
         if (cameIn || wb || demo) return; mark('offer whole page');
         wb = document.createElement('div'); wb.id = 'wholePage'; wb.setAttribute('role', 'alert');

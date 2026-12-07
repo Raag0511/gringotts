@@ -277,6 +277,11 @@
     if (/^(home|activity|tag|insights|cards|friends|cash|books|teach)$/.test(t)) out.set('tab', t);
     // 'card' opens a card (7.26). Older emails said 'c', which Google keeps for itself and refuses: sent on as 'card'.
     [['row', 'row'], ['card', 'card'], ['c', 'card']].forEach(function (k) { var v = q.get(k[0]) || ''; if (/^\d{1,6}$/.test(v)) out.set(k[1], v); });
+    // 7.59.0: an SMS notification's link: how many wait (n) and the SMS as the app described it (after #sms=, so it never
+    // reaches this site's server; also taken from ?sms= in case the phone sends the # encoded)
+    var n = q.get('n') || '', h = location.hash.match(/^#sms=(.+)$/), s = h ? h[1] : (q.get('sms') || '');
+    if (/^\d{1,3}$/.test(n)) out.set('n', n);
+    if (s) { if (h) { try { s = decodeURIComponent(s); } catch (e) { } } out.set('sms', s.slice(0, 300)); }
     return out;
   }
   // The saved app link with the asked-for screen added; replaces any screen already in it, keeps everything else.

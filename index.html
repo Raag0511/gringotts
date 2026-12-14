@@ -460,11 +460,18 @@
         if (e.data.type === 'gringotts-patronus' && typeof e.data.k === 'string') patSave(e.data.k);
         // v7.40: a trusted phone: the key only to Google's page that asks; a removed key → back to signing in
         if (trust && apple && e.data.type === 'gringotts-key?' && e.source) e.source.postMessage({ type: 'gringotts-key', key: trust.k }, e.origin);
+        // v7.67 (emulator run, 14 Dec): Connect's share list. Android refuses it inside Google's frames, so the app asks this
+        // page; the tap's permission passes up to it. Only Connect's own text (gr2~…) is shared; the app hears back either way.
+        if (e.data.type === 'gringotts-share' && typeof e.data.text === 'string' && /^gr2~https:\/\/script\.google\.com\/[^~\s]+~[0-9a-f]{16,}~end$/.test(e.data.text) && e.source) {
+          var src = e.source, org = e.origin, back = function (err) { try { src.postMessage({ type: 'gringotts-share-ack', error: err || '' }, org); } catch (x) {} };
+          back('');   // at once: the app then doesn't open a share list of its own
+          if (!navigator.share) back('NoShare'); else navigator.share({ text: e.data.text }).then(function () { back(''); }, function (x) { back(x && x.name || 'Error'); });
+        }
         if (trust && e.data.type === 'gringotts-untrusted') { try { localStorage.removeItem(TKEY); } catch (x) {} location.replace(location.pathname + location.search); }
       });
       var fr = document.createElement('iframe');
       fr.src = withScreen(trust && apple ? trust.ph : link, asked()); fr.title = 'Gringotts';
-      fr.allow = 'clipboard-read; clipboard-write';
+      fr.allow = 'clipboard-read; clipboard-write; web-share';
       fr.addEventListener('load', function () { later(function () { ready('frame loaded'); }, 2500); });   // fallback: an app without the message
       document.body.insertBefore(fr, sp);
       // v7.40.3 (22 Nov Incognito test): a browser that blocks Google's cookies inside a frame (Incognito, Safari, Brave)

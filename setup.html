@@ -31,6 +31,10 @@
   .priv { border: 1px solid var(--gold); border-radius: 12px; padding: 10px 12px; margin: 12px 0 4px; background: rgba(226,181,76,.07); } .priv p { margin: 4px 0; } .priv b { color: var(--gold); }
   details { margin-top: 8px; color: var(--muted); font-size: .94rem; } summary { color: var(--gold); cursor: pointer; font-weight: 700; } details ul { padding-left: 20px; }
   .ok { color: var(--ok); }
+  .stg { display: flex; flex-direction: column; gap: 6px; margin: 4px 0 8px; } .stg .l { font-size: .85rem; color: var(--muted); }
+  .stg .b { display: flex; gap: 6px; } .stg .b span { flex: 1; display: flex; flex-direction: column; gap: 4px; font-size: .75rem; color: var(--muted); text-align: center; }
+  .stg .b i { height: 5px; border-radius: 3px; background: var(--line); position: relative; overflow: hidden; } .stg .b i b { position: absolute; inset: 0 auto 0 0; background: var(--gold); } .stg .b span.on { color: var(--gold); font-weight: 700; }
+  .step h2 { font-size: 1.2rem; }
   a { color: var(--gold); }
 </style>
 </head>
@@ -41,87 +45,71 @@
   <p class="goblins">Goblins at work</p>
   <p class="lead">Your own expense tracker, in your own Google account.<br>Free · about 10 minutes · once.</p>
 
-  <div class="step">
-    <h2><span class="n">1</span>Google will warn you. That's fine.</h2>
-    <p>"Google hasn't verified this app" → tap <b>Advanced</b> › <b>Go to Gringotts</b>.</p>
-    <p style="margin-top:12px"><b>Then Google lists permissions. Some sound alarming. Here's what each is for.</b></p>
-    <p class="muted">What Google says, and what Gringotts does with it:</p>
-    <table class="perm">
-      <tr><td>Your Google Sheets</td><td>your expenses, kept in your own sheet</td></tr>
-      <tr><td>Your Google Drive</td><td>a weekly backup of that sheet, and your card statements, in your own Drive</td></tr>
-      <tr><td>Gmail: read, send and delete</td><td>reads only your card statement emails and files them, and its own morning email, under a label. It never deletes or sends anything from Gmail</td></tr>
-      <tr><td>Send email as you</td><td>your morning summary, from you to you</td></tr>
-      <tr><td>Connect to an external service</td><td>receives your bank SMS from your phone, and checks for updates</td></tr>
-      <tr><td>Run when you are not there</td><td>the 8 am summary and the nightly checks</td></tr>
-      <tr><td>Apps Script projects</td><td>makes your app's own links, once, at setup</td></tr>
-      <tr><td>Your email address</td><td>to know it's you</td></tr>
-      <tr><td>Show in Google Sheets</td><td>the Gringotts menu in your sheet</td></tr>
-    </table>
-    <div class="priv">
-      <b>🔒 Your privacy</b>
-      <p>Only you can see your data. Not the person who shared Gringotts, not anyone else.</p>
-      <p>Nothing leaves your Google account, except feedback you choose to send.</p>
-      <p>You can remove Gringotts' access any time.</p>
+  <!-- v7.67 (emulator run, 14 Dec): one step per page, with the progress bar the setup app, the Welcome and Your phone carry on -->
+  <section id="p1">
+  <div class="stg"><div class="l">Your vault · 1 of 5</div><div class="b" aria-hidden="true"><span class="on"><i><b style="width:20%"></b></i>Your vault</span><span><i></i>About you</span><span><i></i>Your phone</span></div></div>
+    <div class="step">
+      <h2>Before you start</h2>
+      <p><b>Which Google account?</b> The one where your bank statements, transaction alerts and online-shopping emails arrive. Gringotts reads only that one Gmail; it can't combine several accounts. Use it all the way through.</p>
+      <p class="muted">Signed in to more than one Google account? Open this page in the account that will own your vault, or in a private / Incognito window with just that account.</p>
+      <div class="priv">
+        <b>🔒 Your privacy</b>
+        <p>Only you can see your data. Not the person who shared Gringotts, not anyone else.</p>
+        <p>Nothing leaves your Google account, except feedback you choose to send.</p>
+        <p>You can remove Gringotts' access any time.</p>
+      </div>
+      <details><summary>Read more about your privacy</summary>
+        <p><a href="privacy.html">The full privacy page</a></p>
+        <ul>
+          <li><b>The warning:</b> Google shows it for every app that isn't on its store. "Unsafe" is Google's standard word for any unverified app, not a finding about this one.</li>
+          <li><b>Your data:</b> everything is kept in your own Google Sheet and Drive. Nothing is sent to anyone else. To see or remove the app's access: Google Account › Security › "Your connections to third-party apps".</li>
+          <li><b>Updates:</b> they come from the person who shared Gringotts with you, but they can't see your data. Once a day your app moves to their latest release by itself. They can't open your sheet, and nothing you enter passes through their account. Like any app that updates itself, it works on trust, so set it up with someone you know.</li>
+        </ul>
+      </details>
+        <details><summary>How it goes</summary>
+        <ul>
+          <li><b>Your vault</b> (this page and the setup page): Google's permission, one Google switch, then your vault is built and Gringotts goes on your phone's Home screen.</li>
+          <li class="os-apple os-computer"><b>iPhone / iPad:</b> Copy my vault key › Share › Add to Home Screen › open Gringotts › Paste my vault key.</li>
+          <li class="os-computer">On a computer? The setup page shows a QR code to scan with your phone.</li>
+          <li><b>About you:</b> pick your goblin, name, look, cash and extras.</li>
+          <li class="os-android os-computer"><b>Your phone</b> (Android): MacroDroid (free), one Gringotts macro, Connect. Bank SMS then arrive by themselves.</li>
+          <li class="os-apple os-computer"><b>iPhone:</b> SMS come later. Add spends yourself for now; card statements from Gmail fill in what you don't add.</li>
+          <li>Your cards appear by themselves: each is offered when its first SMS arrives, and its statement layout is learned from its first statement.</li>
+        </ul>
+      </details>
     </div>
-    <details><summary>Read more about your privacy</summary>
-      <p><a href="privacy.html">The full privacy page</a></p>
-      <ul>
-        <li><b>The warning:</b> Google shows it for every app that isn't on its store. "Unsafe" is Google's standard word for any unverified app, not a finding about this one.</li>
-        <li><b>Your data:</b> everything is kept in your own Google Sheet and Drive. Nothing is sent to anyone else. To see or remove the app's access: Google Account › Security › "Your connections to third-party apps".</li>
-        <li><b>Updates:</b> they come from the person who shared Gringotts with you, but they can't see your data. Once a day your app moves to their latest release by itself. They can't open your sheet, and nothing you enter passes through their account. Like any app that updates itself, it works on trust, so set it up with someone you know.</li>
-      </ul>
-    </details>
-  </div>
+    <a class="btn" href="#2" onclick="go(2);return false">Start</a>
+  </section>
 
-  <div class="step">
-    <h2><span class="n">2</span>Before you start</h2>
-    <ul class="short">
-      <li class="os-android os-computer"><b>Android:</b> get MacroDroid (free). It passes your bank SMS to Gringotts.
-        <a class="btn" href="https://play.google.com/store/apps/details?id=com.arlosoft.macrodroid">Get MacroDroid</a></li>
-      <li>Use <b>one</b> Google account throughout.</li>
-      <li>Google asks for permission <b>twice</b>. Both times it's you, allowing your own copy.</li>
-    </ul>
-    <details><summary>More</summary>
-      <p>Signed in to more than one Google account? Open this page in the account that will own your vault, or in a private / Incognito window with just that account.</p>
-    </details>
-  </div>
-
-  <div class="step">
-    <h2><span class="n">3</span>Open your vault</h2>
-    <p>The setup page builds your sheet and your app. You'll turn on one Google switch; it shows you where.</p>
-    <a class="btn" id="copy" href="#" hidden>Open the setup page</a>
-    <p class="muted" id="nocopy">The setup link is being prepared. Ask the person who shared Gringotts for it.</p>
-  </div>
-
-  <div class="step">
-    <h2><span class="n">4</span>Install it on your phone</h2>
-    <p class="os-computer muted">On a computer? Scan the setup page's QR code with your phone.</p>
-    <div class="os-android os-computer">
-      <p class="os-computer"><b>Android</b></p>
-      <p>Tap <b>Install</b>, then open Gringotts from your Home screen.</p>
-    </div>
-    <div class="os-apple os-computer">
-      <p class="os-computer"><b>iPhone / iPad</b></p>
+  <section id="p2" hidden>
+  <div class="stg"><div class="l">Your vault · 2 of 5</div><div class="b" aria-hidden="true"><span class="on"><i><b style="width:40%"></b></i>Your vault</span><span><i></i>About you</span><span><i></i>Your phone</span></div></div>
+    <div class="step">
+      <h2>Google will warn you. That's fine.</h2>
+      <p>Google asks for permission <b>twice</b>: now, and once more when you open Gringotts on your phone. Both times it's you, allowing your own copy. Each time:</p>
       <ol class="short">
-        <li><b>Copy my vault key</b></li>
-        <li>Share › <b>Add to Home Screen</b></li>
-        <li>Open Gringotts › <b>Paste my vault key</b></li>
+        <li>Tap <b>Go to Gringotts (unsafe)</b>, the underlined link. (On some phones, tap <b>Advanced</b> first.)</li>
+        <li>Tick <b>Select all</b>.</li>
+        <li>Tap <b>Continue</b>.</li>
       </ol>
+      <p class="muted">"Unsafe" is Google's standard word for any app that isn't on its store, not a finding about this one.</p>
+      <details><summary>What each permission is for</summary>
+      <table class="perm">
+        <tr><td>Your Google Sheets</td><td>your expenses, kept in your own sheet</td></tr>
+        <tr><td>Your Google Drive</td><td>a weekly backup of that sheet, and your card statements, in your own Drive</td></tr>
+        <tr><td>Gmail: read, send and delete</td><td>reads only your card statement emails and files them, and its own morning email, under a label. It never deletes or sends anything from Gmail</td></tr>
+        <tr><td>Send email as you</td><td>your morning summary, from you to you</td></tr>
+        <tr><td>Connect to an external service</td><td>receives your bank SMS from your phone, and checks for updates</td></tr>
+        <tr><td>Run when you are not there</td><td>the 8 am summary and the nightly checks</td></tr>
+        <tr><td>Apps Script projects</td><td>makes your app's own links, once, at setup</td></tr>
+        <tr><td>Your email address</td><td>to know it's you</td></tr>
+        <tr><td>Show in Google Sheets</td><td>the Gringotts menu in your sheet</td></tr>
+      </table>
+        </details>
     </div>
-    <p class="muted">Google may ask you to sign in once more. That's normal.</p>
-  </div>
-
-  <div class="step">
-    <h2><span class="n">5</span>Welcome, then connect</h2>
-    <p>Pick your goblin, name, look and extras.</p>
-    <p class="os-android os-computer"><b>Android:</b> Settings › <b>Connect this phone</b>. Bank SMS then arrive by themselves.</p>
-    <p class="os-apple os-computer"><b>iPhone:</b> SMS come later. Add spends yourself for now.</p>
-    <details><summary>More</summary>
-      <p class="os-android os-computer">Connect: add the three Gringotts macros to MacroDroid, tap Connect and pick MacroDroid. A notification says <span class="ok">Gringotts connected</span>. <span class="cost">Optional:</span> MacroDroid Pro (about ₹250, once) runs without ads.</p>
-      <p class="os-apple os-computer">On iPhone, card statements from Gmail fill in what you don't add.</p>
-      <p>Your cards appear by themselves: each is offered when its first SMS arrives, and its statement layout is learned from its first statement.</p>
-    </details>
-  </div>
+    <a class="btn" id="copy" href="#" hidden>Open Google's page</a>
+    <p class="muted" id="nocopy">The setup link is being prepared. Ask the person who shared Gringotts for it.</p>
+    <p class="muted" style="text-align:center"><a href="#1" onclick="go(1);return false">‹ Back</a></p>
+  </section>
   <p class="muted" style="text-align:center"><a href="privacy.html">Privacy</a></p>
 </main>
 <script>
@@ -131,6 +119,8 @@
   var ua = navigator.userAgent, apple = /iPhone|iPad|iPod/i.test(ua) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform || '')),
     os = /Android/i.test(ua) ? 'android' : apple ? 'apple' : 'computer';
   Array.prototype.forEach.call(document.querySelectorAll('[class*="os-"]'), function (e) { if (!e.classList.contains('os-' + os)) e.hidden = true; });
+  function go(n) { document.getElementById('p1').hidden = n !== 1; document.getElementById('p2').hidden = n !== 2; history.replaceState(null, '', n === 2 ? '#2' : location.pathname + location.search); scrollTo(0, 0); }
+  if (location.hash === '#2') go(2);
   if (COPY) { var c = document.getElementById('copy'); c.href = COPY; c.hidden = false; document.getElementById('nocopy').hidden = true; }
 </script>
 </body>

@@ -102,6 +102,8 @@
   .boom { transform-origin: center; animation: boom 2.2s ease-out infinite; }
   .owl { transform-origin: 50% 100%; animation: owl 5s ease-in-out infinite; }
   .wl { transform-origin: 100% 10%; animation: wl 5.2s ease-in-out infinite; } .wr { transform-origin: 0 10%; animation: wr 5.2s ease-in-out infinite; }
+  .asleep .wl, .asleep .wr { animation: none; transform: scaleX(.35); }
+  .zz { animation: tw 1.3s ease-in-out infinite alternate; }
   .nif { animation: nif 4.4s ease-in-out infinite; }
   .w1, .w2 { animation: wing .16s linear infinite alternate; }
   .snitch { transform: translate(-90px, 400px); }
@@ -125,7 +127,7 @@
   @media (prefers-reduced-motion: reduce) {
     .wheel, .vroom *, .sky *, .pat { animation: none !important; }
     .snitch { transform: translate(8px, 60px); }
-    #splash .rdoor, .vroom .vscene, .sky, #splash.open { transition: none !important; }
+    #splash .rdoor, #splash.unlock .bolts, .vroom .vscene, .sky, #splash.open { transition: none !important; }
     #splash::before { animation: none !important; }
   }
 
@@ -272,7 +274,7 @@
         <g transform="translate(-78 -58) scale(1.3)"><circle cx="82" cy="112" r="24" fill="url(#rg)" opacity=".8"/><path d="M82 94 v6" stroke="#8A6A28" stroke-width="1.6"/><path d="M75 100 h14 l2 18 h-18z" fill="#13231d" stroke="#E2B54C" stroke-width="1.3"/><path d="M73 118 h18" stroke="#E2B54C" stroke-width="2.4"/><path class="fl" d="M82 104 q5 6 0 11 q-5 -5 0 -11" fill="#FFD977"/><path d="M82 109 q2 3 0 5 q-2 -2 0 -5" fill="#FFF6D8"/></g>
         <g transform="translate(52 148) scale(1.7)"><g class="nif"><path d="M99 116 q0 -18 14 -18 q14 0 14 18z" fill="#2B2A33" stroke="#15141a"/><ellipse cx="113" cy="109" rx="8" ry="3.6" fill="#D9A98B" stroke="#8a614a"/><circle cx="108" cy="103" r="1.8" fill="#fff"/><circle cx="118" cy="103" r="1.8" fill="#fff"/><circle cx="108.4" cy="103.2" r="1" fill="#000"/><circle cx="118.4" cy="103.2" r="1" fill="#000"/><ellipse cx="124" cy="114" rx="5" ry="2.1" fill="#E2B54C" stroke="#7a5a1c" stroke-width=".6"/><path d="M118 116 q3 -4 5 -2" stroke="#D9A98B" stroke-width="2.4" fill="none"/></g><rect x="98" y="114" width="30" height="21" rx="2" fill="#5a3f1a" stroke="#3a2a12"/><rect x="111" y="121" width="4" height="5" fill="#E2B54C"/></g>
         <g id="floor"></g>
-        <g transform="translate(226 6) scale(1.15)"><g class="owl"><g class="wl"><path d="M4 14 q-15 2 -17 19 q6 -3 8 1 q3 -4 7 0 q2 -9 2 -20z" fill="#D6C7A2" stroke="#7d6c48"/><path d="M-8 26 q5 -6 10 -7 M-3 30 q3 -5 6 -6" stroke="#a8976c" fill="none"/></g><g class="wr"><path d="M28 14 q15 2 17 19 q-6 -3 -8 1 q-3 -4 -7 0 q-2 -9 -2 -20z" fill="#D6C7A2" stroke="#7d6c48"/><path d="M40 26 q-5 -6 -10 -7 M35 30 q-3 -5 -6 -6" stroke="#a8976c" fill="none"/></g><path d="M2 33 q-3 -29 14 -31 q17 2 14 31 q-14 6 -28 0z" fill="#E9DFC8" stroke="#7d6c48"/><path d="M4 6 l3 6 M28 6 l-3 6" stroke="#7d6c48" stroke-width="2"/><path d="M8 22 q3 3 5 0 M14 25 q3 3 5 0 M20 22 q3 3 5 0" stroke="#b7a57c" fill="none"/><circle cx="10.5" cy="13" r="4.8" fill="#fff" stroke="#7d6c48"/><circle cx="21.5" cy="13" r="4.8" fill="#fff" stroke="#7d6c48"/><circle cx="10.5" cy="13" r="2.4" fill="#1d1d1d"/><circle cx="21.5" cy="13" r="2.4" fill="#1d1d1d"/><circle cx="11.4" cy="12" r=".8" fill="#fff"/><circle cx="22.4" cy="12" r=".8" fill="#fff"/><path d="M14 17 l2 4 l2 -4z" fill="#E2B54C"/><path d="M11 35 v3 M21 35 v3" stroke="#E2B54C" stroke-width="2"/></g><g id="hat"></g></g>
+        <g id="owl" transform="translate(226 6) scale(1.15)"><g class="owl"><g class="wl"><path d="M4 14 q-15 2 -17 19 q6 -3 8 1 q3 -4 7 0 q2 -9 2 -20z" fill="#D6C7A2" stroke="#7d6c48"/><path d="M-8 26 q5 -6 10 -7 M-3 30 q3 -5 6 -6" stroke="#a8976c" fill="none"/></g><g class="wr"><path d="M28 14 q15 2 17 19 q-6 -3 -8 1 q-3 -4 -7 0 q-2 -9 -2 -20z" fill="#D6C7A2" stroke="#7d6c48"/><path d="M40 26 q-5 -6 -10 -7 M35 30 q-3 -5 -6 -6" stroke="#a8976c" fill="none"/></g><path d="M2 33 q-3 -29 14 -31 q17 2 14 31 q-14 6 -28 0z" fill="#E9DFC8" stroke="#7d6c48"/><path d="M4 6 l3 6 M28 6 l-3 6" stroke="#7d6c48" stroke-width="2"/><path d="M8 22 q3 3 5 0 M14 25 q3 3 5 0 M20 22 q3 3 5 0" stroke="#b7a57c" fill="none"/><g id="eyes"><circle cx="10.5" cy="13" r="4.8" fill="#fff" stroke="#7d6c48"/><circle cx="21.5" cy="13" r="4.8" fill="#fff" stroke="#7d6c48"/><circle cx="10.5" cy="13" r="2.4" fill="#1d1d1d"/><circle cx="21.5" cy="13" r="2.4" fill="#1d1d1d"/><circle cx="11.4" cy="12" r=".8" fill="#fff"/><circle cx="22.4" cy="12" r=".8" fill="#fff"/></g><path d="M14 17 l2 4 l2 -4z" fill="#E2B54C"/><path d="M11 35 v3 M21 35 v3" stroke="#E2B54C" stroke-width="2"/></g><g id="hat"></g></g>
         <g class="snitch"><g class="w1"><path d="M0 0 q-14 -9 -20 -2 q8 5 20 2" fill="#F4EBD0" opacity=".9" stroke="#b9a66e" stroke-width=".5"/></g><g class="w2"><path d="M0 0 q14 -9 20 -2 q-8 5 -20 2" fill="#F4EBD0" opacity=".9" stroke="#b9a66e" stroke-width=".5"/></g><circle r="4.6" fill="#E2B54C" stroke="#5C4415" stroke-width=".7"/><path d="M-4 -1 q4 2 8 0" stroke="#5C4415" stroke-width=".6" fill="none"/></g>
       </g>
     </svg></div>
@@ -429,7 +431,8 @@
     christmas: '12-25', newyear: '1-1', halloween: '10-31'
   };
   function roomOf(now) {
-    var y = now.getFullYear(), today = Date.UTC(y, now.getMonth(), now.getDate()), week = '';
+    var y = now.getFullYear(), today = Date.UTC(y, now.getMonth(), now.getDate()), week = '', b = ROOM.bday && ROOM.bday.split('-');
+    if (b && Date.UTC(y, b[0] - 1, b[1]) === today) return 'birthday';   // over any festival; 29 February shows on 1 March in other years
     for (var k in FEST) for (var yy = y; yy <= y + 1; yy++) {   // next year too: New Year's week starts on 29 December
       var md = typeof FEST[k] === 'string' ? FEST[k] : FEST[k][yy]; if (!md) continue;
       md = md.split('-'); var off = Math.abs(Date.UTC(yy, md[0] - 1, md[1]) - today) / 864e5;
@@ -438,8 +441,22 @@
     }
     return week || 'everyday';
   }
-  // Draws the day's scene: the two halves of the sky, what stands on the floor, the owl's hat (original drawings)
-  function roomDraw(key) {
+  // What the app said when it was last open (roomTell, PageMoments.gs), kept on this device only: the unpaid cards' due dates,
+  // whether anything waits for a tag, the birthday (month-day). Never a name or an amount. Nothing heard yet: the owl is awake, no letter.
+  var RKEY = 'gringottsRoom';
+  function roomClean(o) {
+    if (!o || typeof o !== 'object') return {};
+    return { due: (Array.isArray(o.due) ? o.due : []).filter(function (d) { return /^\d{4}-\d{2}-\d{2}$/.test(d); }).slice(0, 30), tag: typeof o.tag === 'boolean' ? o.tag : undefined, bday: /^\d{1,2}-\d{1,2}$/.test(o.bday) ? o.bday : '' };
+  }
+  var ROOM = (function () { try { return roomClean(JSON.parse(localStorage.getItem(RKEY))); } catch (e) { return {}; } })();
+  // the owl carries the letter from 3 days before an unpaid card's due date up to the day
+  function letterDue(now) {
+    var today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    return (ROOM.due || []).some(function (d) { var n = (Date.parse(d) - today) / 864e5; return n >= 0 && n <= 3; });
+  }
+  // Draws the day's scene: the two halves of the sky, what stands on the floor, the owl's hat and letter (original drawings)
+  function roomDraw(key, letter) {
+    var quiet = key === 'everyday' && !letter && ROOM.tag === false, busy = key === 'everyday' && !letter && ROOM.tag === true;
     var many = function (n, f) { for (var i = 0, x = ''; i < n; i++) x += f(i); return x; };
     var candle = function (x, y, d) { return '<g class="bob" style="animation-delay:-' + d + 's"><circle cx="' + x + '" cy="' + y + '" r="17" fill="url(#rg)" opacity=".7"/><rect x="' + (x - 3) + '" y="' + (y + 4) + '" width="6" height="20" rx="1.5" fill="#F1E7CC"/><path class="fl" d="M' + x + ' ' + (y - 7) + ' q6 7 0 12 q-6 -5 0 -12" fill="#FFD977"/></g>'; };
     var boom = function (x, y, r, c, d) { return '<g class="boom" style="animation-delay:-' + d + 's" stroke="' + c + '" stroke-width="2.2" stroke-linecap="round">' + many(12, function (i) { return '<path transform="translate(' + x + ' ' + y + ') rotate(' + i * 30 + ')" d="M' + r * .35 + ' 0 H' + r + '"/>'; }) + '</g>'; };
@@ -455,11 +472,18 @@
     var snow = function (n) { return many(n, function (i) { return '<circle class="snow" style="animation-delay:-' + i * .7 + 's" cx="' + (i * 53) % 190 + '" cy="' + (70 + (i * 37) % 90) + '" r="' + (1.3 + (i % 3) * .5) + '" fill="#fff" opacity=".75"/>'; }); };
     var diya = function (x) { return '<g transform="translate(' + x + ' 374)"><circle cy="-8" r="16" fill="url(#rg)" opacity=".8"/><path d="M-11 -5 q11 11 22 0z" fill="#B45E30" stroke="#6b3216"/><path class="fl" d="M0 -18 q6 7 0 13 q-6 -6 0 -13" fill="#FFD977"/></g>'; };
     var bowl = function (x, c) { return '<g transform="translate(' + x + ' 376)"><path d="M-12 -9 q12 -15 24 0z" fill="' + c + '"/><path d="M-13 -9 h26 q-2 13 -13 13 q-11 0 -13 -13z" fill="#B87333" stroke="#6b3f16"/></g>'; };
+    var ball = function (x, y, c) { return '<g class="kite"><ellipse cx="' + x + '" cy="' + y + '" rx="13" ry="16.5" fill="' + c + '"/><ellipse cx="' + (x - 4) + '" cy="' + (y - 6) + '" rx="3" ry="4.5" fill="#fff" opacity=".35"/><path d="M' + x + ' ' + (y + 16) + ' q7 14 -2 30" stroke="#cbbf9a" fill="none"/></g>'; };
+    var flags = function (cols) {
+      var at = function (x) { var t = x / 195; return 18 + 148 * t * (1 - t); };
+      return '<path d="M0 18 Q97 92 195 18" stroke="#cbbf9a" stroke-width="1.2" fill="none"/>' + many(9, function (i) { var x = 14 + i * 21; return '<path d="M' + (x - 7) + ' ' + at(x - 7) + ' L' + (x + 7) + ' ' + at(x + 7) + ' L' + x + ' ' + (at(x) + 15) + 'z" fill="' + cols[i % cols.length] + '"/>'; });
+    };
+    var CAKE = '<g transform="translate(118 322) scale(1.75)"><rect x="2" y="14" width="32" height="17" rx="3" fill="#F4C6D4" stroke="#9a5a70"/><path d="M2 18 q4 7 8 0 q4 7 8 0 q4 7 8 0 q4 6 8 0 v-2 q0 -3 -3 -3 h-26 q-3 0 -3 3z" fill="#fff"/><rect x="16.500" y="4" width="3" height="9" fill="#5B8DEF"/><path class="fl" d="M18 -2.3 q3.5 4.199999999999999 0 7.699999999999999 q-3.5 -3.5 0 -7.699999999999999" fill="#FFD977"/><path d="M18 1.2000000000000002 q1.4 2.0999999999999996 0 3.5 q-1.4 -1.4 0 -3.5" fill="#FFF6D8"/></g>';
     var PUMPKIN = '<circle cx="0" cy="-8" r="17" fill="url(#rg)" opacity="0.8"/><ellipse cx="-6" cy="-8" rx="7" ry="8.500" fill="#E8751A" stroke="#8f430b"/><ellipse cx="6" cy="-8" rx="7" ry="8.500" fill="#E8751A" stroke="#8f430b"/><ellipse cx="0" cy="-8" rx="7" ry="9" fill="#F28A2E" stroke="#8f430b"/><path d="M0 -17 q1 -4 4 -5" stroke="#4B7A35" stroke-width="2" fill="none"/><path d="M-7 -10 l3 -4 l3 4z M1 -10 l3 -4 l3 4z M-7 -6 q7 7 14 0 l-3 1 l-2 -1.500 l-2 2 l-2 -2 l-2 1.500z" fill="#FFE08A"/>';
     var TREE = '<g transform="translate(125 312) scale(1.7)"><path d="M14 0 l9 14 h-5 l8 12 h-5 l8 13 h-30 l8 -13 h-5 l8 -12 h-5z" fill="#2F7D4F" stroke="#17442b"/><rect x="11" y="39" width="6" height="3" fill="#6b4323"/><path d="M14 -5 l1.6 3.4 3.7 .4 -2.8 2.5 .8 3.7 -3.3 -1.9 -3.3 1.9 .8 -3.7 -2.8 -2.5 3.7 -.4z" fill="#F6C12F"/><circle class="tw" cx="14" cy="12" r="1.8" fill="#E5484D"/><circle class="tw" cx="9" cy="22" r="1.8" fill="#F6C12F"/><circle class="tw" cx="19" cy="23" r="1.8" fill="#fff"/><circle class="tw" cx="7" cy="33" r="1.8" fill="#E5484D"/><circle class="tw" cx="15" cy="32" r="1.8" fill="#F6C12F"/><circle class="tw" cx="22" cy="34" r="1.8" fill="#fff"/></g>';
     var PINK = '#E93D82', YELLOW = '#F6C12F', TEAL = '#12A594', BLUE = '#5B8DEF', RED = '#E5484D', GREEN = '#46A758', LIGHTS = [RED, YELLOW, GREEN, BLUE], MARIGOLD = [YELLOW, '#F08A24'];
     var R = {   // left sky, right sky, on the floor, the owl's hat
-      everyday: [candle(48, 70, 0) + candle(112, 36, .9), candle(147, 70, 1.8) + candle(83, 36, .4)],
+      everyday: busy ? [candle(60, 58, 0), candle(135, 58, 1.1)] : [candle(48, 70, 0) + candle(112, 36, .9), candle(147, 70, 1.8) + candle(83, 36, .4)],
+      birthday: [flags([PINK, YELLOW, TEAL, BLUE]) + ball(30, 112, PINK) + ball(62, 92, YELLOW), flags([BLUE, TEAL, YELLOW, PINK]) + ball(133, 92, TEAL) + ball(165, 112, BLUE), CAKE],
       diwali: [string(MARIGOLD, 5.2, '#7a3d1c'), string(MARIGOLD, 5.2, '#7a3d1c'), [106, 128, 150, 172, 194].map(diya).join('')],
       holi: [cloud(48, 60, 21, PINK) + cloud(128, 38, 16, YELLOW), cloud(140, 64, 22, '#8B5CF6') + cloud(62, 40, 17, TEAL), bowl(118, PINK) + bowl(150, YELLOW) + bowl(182, TEAL)],
       sankranti: [kite(48, 44, RED) + kite(126, 18, YELLOW), kite(146, 46, BLUE) + kite(66, 16, TEAL)],
@@ -469,6 +493,13 @@
         '<g transform="translate(136 378) scale(1.75)">' + PUMPKIN + '</g><g transform="translate(176 378) scale(1.2)">' + PUMPKIN + '</g>']
     }[key];
     ['skyL', 'skyR', 'floor', 'hat'].forEach(function (id, i) { document.getElementById(id).innerHTML = R[i] || ''; });
+    var hat = document.getElementById('hat');
+    if (letter) hat.innerHTML += '<g id="letter"><rect x="5" y="25" width="22" height="13" rx="1.5" fill="#F7ECCB" stroke="#7d6c48"/><path d="M5 26 l11 7 l11 -7" fill="none" stroke="#7d6c48"/><circle cx="16" cy="33" r="2.4" fill="#A61E2B"/></g>';
+    if (quiet) {
+      document.getElementById('owl').classList.add('asleep');
+      document.getElementById('eyes').innerHTML = '<path d="M6 13 q4.5 4 9 0 M17 13 q4.5 4 9 0" stroke="#5d4f31" stroke-width="1.5" fill="none"/>';
+      hat.innerHTML = '<g font-family="Georgia,serif" fill="#cbbf9a"><text class="zz" x="29" y="4" font-size="8">z</text><text class="zz" x="34" y="-3" font-size="6">z</text></g>';
+    }
   }
   var installing = !document.getElementById('install').hidden;
   // ?demo plays the opening with a pretend load and no app: ?demo (2.5 s), ?demo=700 (fast), ?demo=5000 (vault room);
@@ -492,7 +523,8 @@
     window.gringottsOpening = [];   // what happened, in order (read by the tests)
     var mark = function (s) { gringottsOpening.push(s); };
     var day = demo && location.search.match(/[?&]day=(\d{4})-(\d{1,2})-(\d{1,2})\b/);
-    try { roomDraw(roomOf(day ? new Date(day[1], day[2] - 1, day[3]) : new Date())); } catch (e) {}   // a drawing never stops the app from opening
+    var today = day ? new Date(day[1], day[2] - 1, day[3]) : new Date();
+    try { roomDraw(roomOf(today), letterDue(today)); } catch (e) {}   // a drawing never stops the app from opening
     sp.hidden = false; centre(); addEventListener('resize', centre); if (document.fonts) document.fonts.ready.then(centre);
     var finish = function (why) {
       if (done) return; done = true; mark('open:' + why);
@@ -559,6 +591,7 @@
         if (!fromApp(e)) return;
         if (e.data.type === 'gringotts-ready') ready('message');
         if (e.data.type === 'gringotts-patronus' && typeof e.data.k === 'string') patSave(e.data.k);
+        if (e.data.type === 'gringotts-room') try { localStorage.setItem(RKEY, JSON.stringify(roomClean(e.data))); } catch (x) {}   // #143: for the next opening
         // v7.40: a trusted phone: the key only to Google's page that asks; a removed key → back to signing in
         if (trust && apple && e.data.type === 'gringotts-key?' && e.source) e.source.postMessage({ type: 'gringotts-key', key: trust.k }, e.origin);
         // v7.67 (emulator run, 14 Dec): Connect's share list. Android refuses it inside Google's frames, so the app asks this

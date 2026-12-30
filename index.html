@@ -333,8 +333,9 @@
     return out;
   }
   // The saved app link with the asked-for screen added; replaces any screen already in it, keeps everything else.
+  // #148: at the page's second address it says so (door=2), so the app's links back come here, not to the first one.
   function withScreen(link, q) {
-    try { var u = new URL(link); q.forEach(function (v, k) { u.searchParams.set(k, v); }); return u.href; } catch (e) { return link; }
+    try { var u = new URL(link); q.forEach(function (v, k) { u.searchParams.set(k, v); }); if (location.hostname === 'gringotts.floonetwork.in') u.searchParams.set('door', '2'); return u.href; } catch (e) { return link; }
   }
   // The Patronus: only a creature's name comes from the app (checked against this list); kept in this browser.
   var PAT = {

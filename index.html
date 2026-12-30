@@ -270,6 +270,7 @@
 </main>
 <script>
   var KEY = 'expenseAppLink';
+  var SETUP_PAGE = 'https://script.google.com/macros/s/AKfycbylqZjNsmsRlFrWLCu5nkRYg7QLjvVl6FaPutkLKedGYXqcZV6FQM7Ezc2Gyd0UipxN/exec';   // as SETUP_APP_URL in Onboarding.gs
   function saved() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
   // The screen a link asks for (e.g. ?tab=cards from the 8 am email). Only these values are passed on to the app.
   function asked() {
@@ -278,10 +279,10 @@
     // 'card' opens a card (7.26). Older emails said 'c', which Google keeps for itself and refuses: sent on as 'card'.
     [['row', 'row'], ['card', 'card'], ['c', 'card']].forEach(function (k) { var v = q.get(k[0]) || ''; if (/^\d{1,6}$/.test(v)) out.set(k[1], v); });
     // 7.59.0: an SMS notification's link: how many wait (n) and the SMS as the app described it (after #sms=, so it never
-    // reaches this site's server; also taken from ?sms= in case the phone sends the # encoded)
-    var n = q.get('n') || '', h = location.hash.match(/^#sms=(.+)$/), s = h ? h[1] : (q.get('sms') || '');
+    // reaches this site's server: checked on Android 30 Dec 2026. Only from there: never from the address's ? part)
+    var n = q.get('n') || '', h = location.hash.match(/^#sms=(.+)$/), s = h ? h[1] : '';
     if (/^\d{1,3}$/.test(n)) out.set('n', n);
-    if (s) { if (h) { try { s = decodeURIComponent(s); } catch (e) { } } out.set('sms', s.slice(0, 300)); }
+    if (s) { try { s = decodeURIComponent(s); } catch (e) { } out.set('sms', s.slice(0, 300)); }
     return out;
   }
   // The saved app link with the asked-for screen added; replaces any screen already in it, keeps everything else.
@@ -467,6 +468,12 @@
           back('');   // at once: the app then doesn't open a share list of its own
           if (!navigator.share) back('NoShare'); else navigator.share({ text: e.data.text }).then(function () { back(''); }, function (x) { back(x && x.name || 'Error'); });
         }
+        // #142: Update now (only the setup page's own address), and a reload once Google has a newer version than the page
+        if (e.data.type === 'gringotts-open' && e.data.url === SETUP_PAGE + '?update=1' && e.source) {
+          e.source.postMessage({ type: 'gringotts-open-ack' }, e.origin);
+          var nw = window.open(e.data.url, '_blank'); if (nw) nw.opener = null; else location.href = e.data.url;   // a full-screen app that opens no window: go there
+        }
+        if (e.data.type === 'gringotts-reload') location.reload();
         if (trust && e.data.type === 'gringotts-untrusted') { try { localStorage.removeItem(TKEY); } catch (x) {} location.replace(location.pathname + location.search); }
       });
       var fr = document.createElement('iframe');

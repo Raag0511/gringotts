@@ -46,6 +46,15 @@
   <p class="lead">Your own expense tracker, in your own Google account.<br>Free · about 10 minutes · once.</p>
 
   <!-- v7.67 (emulator run, 14 Dec): one step per page, with the progress bar the setup app, the Welcome and Your phone carry on -->
+  <!-- #148, part 2: only an approved person's email link (#t=<ticket>) starts setup; anyone else asks first -->
+  <section id="p0" hidden>
+    <div class="step"><h2>You need an invitation</h2>
+      <p>Gringotts is for family and friends, so each vault is approved by a person. Ask for one, and you get an email with your link.</p>
+      <p class="muted">Invited already? Open the link in that email.</p></div>
+    <a class="btn" href="home.html#ask">Ask for a vault</a>
+    <p class="muted" style="text-align:center">Have a vault already? <a id="have" href="#">Repair or update it</a></p>
+  </section>
+
   <section id="p1">
   <div class="stg"><div class="l">Your vault · 1 of 5</div><div class="b" aria-hidden="true"><span class="on"><i><b style="width:20%"></b></i>Your vault</span><span><i></i>About you</span><span><i></i>Your phone</span></div></div>
     <div class="step">
@@ -72,8 +81,8 @@
           <li class="os-apple os-computer"><b>iPhone / iPad:</b> Copy my vault key › Share › Add to Home Screen › open Gringotts › Paste my vault key.</li>
           <li class="os-computer">On a computer? The setup page shows a QR code to scan with your phone.</li>
           <li><b>About you:</b> pick your goblin, name, look, cash and extras.</li>
-          <li class="os-android os-computer"><b>Your phone</b> (Android): MacroDroid (free), one Gringotts macro, Connect. Bank SMS then arrive by themselves.</li>
-          <li class="os-apple os-computer"><b>iPhone:</b> SMS come later. Add spends yourself for now; card statements from Gmail fill in what you don't add.</li>
+          <li class="os-android os-computer"><b>Your phone</b> (Android): MacroDroid (free for 7 days, then a small one-time payment), one Gringotts macro, Connect. Bank SMS then arrive by themselves.</li>
+          <li class="os-apple os-computer"><b>iPhone:</b> your bank's emails add your spends, checked every 15 minutes, and card statements fill the gaps. Automatic SMS come later.</li>
           <li>Your cards appear by themselves: each is offered when its first SMS arrives, and its statement layout is learned from its first statement.</li>
         </ul>
       </details>
@@ -119,9 +128,14 @@
   var ua = navigator.userAgent, apple = /iPhone|iPad|iPod/i.test(ua) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform || '')),
     os = /Android/i.test(ua) ? 'android' : apple ? 'apple' : 'computer';
   Array.prototype.forEach.call(document.querySelectorAll('[class*="os-"]'), function (e) { if (!e.classList.contains('os-' + os)) e.hidden = true; });
+  // the ticket stays in this tab (a # part is never sent to a server) and goes to Google's page with the person
+  var T = (location.hash.match(/^#t=([0-9a-f]{64})$/) || [])[1] || '';
+  try { if (T) sessionStorage.setItem('ticket', T); else T = sessionStorage.getItem('ticket') || ''; } catch (e) {}
+  document.getElementById('have').href = COPY;
+  if (!T) { document.getElementById('p0').hidden = false; document.getElementById('p1').hidden = true; }
   function go(n) { document.getElementById('p1').hidden = n !== 1; document.getElementById('p2').hidden = n !== 2; history.replaceState(null, '', n === 2 ? '#2' : location.pathname + location.search); scrollTo(0, 0); }
-  if (location.hash === '#2') go(2);
-  if (COPY) { var c = document.getElementById('copy'); c.href = COPY; c.hidden = false; document.getElementById('nocopy').hidden = true; }
+  if (T) go(location.hash === '#2' ? 2 : 1);
+  if (COPY) { var c = document.getElementById('copy'); c.href = COPY + '?t=' + T; c.hidden = false; document.getElementById('nocopy').hidden = true; }
 </script>
 </body>
 </html>

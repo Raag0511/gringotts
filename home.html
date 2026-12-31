@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gringotts</title>
+<meta name="description" content="A private expense tracker for family and friends. It reads your bank's SMS, emails and card statements, and keeps one tidy record in your own Google account.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0E2620">
+<meta property="og:title" content="Gringotts">
+<meta property="og:description" content="Your bank reports every spend. Our goblins write it down.">
+<meta property="og:image" content="https://gringotts.floonetwork.in/icon-512.png">
+<!-- The landing page (parts 1 and 2, 31 Dec 2026). index.html sends a browser here when it has no vault link; the installed app
+     never comes here. The goblins are the app's own code, copied from src/PagePeople.gs, PageGoblins.gs and PageWelcome.gs;
+     the vault is index.html's. Pictures in landing/ are real screens with made-up spends, loaded only when needed. -->
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Manrope:wght@500;700;800&display=swap">
+<style>
+.ga{overflow:visible}.ga g,.ga circle,.ga text{transform-box:fill-box}.ga .hd{transform-origin:50% 95%}.ga .eL{transform-origin:100% 70%}.ga .eR{transform-origin:0 70%}
+.ga .lids{transform-origin:50% 0;transform:scaleY(0)}.m-bored .lids{transform:scaleY(.52)}.m-sleepy .lids{transform:scaleY(1)}
+.m-bored .eL{transform:rotate(-14deg)}.m-bored .eR{transform:rotate(14deg)}.m-shocked .eL{transform:rotate(17deg)}.m-shocked .eR{transform:rotate(-17deg)}.m-shocked .pup{transform:scale(.6)}.m-dreaming .pup{transform:translate(1.2px,-1.3px)}
+@media (prefers-reduced-motion:no-preference){
+.ga .hd{animation:gaBr 3.6s ease-in-out infinite}
+.ga:not(.m-bored):not(.m-sleepy):not(.m-shocked) .lids{animation:gaBl 4.3s infinite}
+.m-happy .hd{animation:gaHp 1s ease-in-out infinite}.m-hungry .hd{animation:gaHp .8s ease-in-out infinite}
+.m-happy .eL{animation:gaEl .5s ease-in-out infinite alternate}.m-happy .eR{animation:gaEr .5s ease-in-out infinite alternate}.ga .coin{animation:gaCn 1s cubic-bezier(.3,0,.7,1) infinite}
+.m-bored .hd{animation:gaBo 5s ease-in-out infinite}.m-bored .pup{animation:gaLk 5s infinite}.ga .drum{animation:gaDr .35s ease-in-out infinite alternate}
+.m-annoyed .hd{animation:gaAn 2.6s ease-in-out infinite}.m-annoyed .eR{animation:gaFl 2.6s infinite}
+.m-busy .hd{animation:gaBu 1.2s ease-in-out infinite}.m-busy .pup{animation:gaRd 1.2s linear infinite alternate}.ga .pen{transform-origin:10% 95%;animation:gaPn .28s ease-in-out infinite alternate}
+.m-sleepy .hd{animation:gaSl 4.4s ease-in-out infinite}.ga .z{animation:gaZz 2.2s ease-in infinite}.ga .z2{animation-delay:.7s}
+.m-shocked .hd{animation:gaSh .16s linear infinite alternate}
+.m-humming .hd{animation:gaHm 1.6s ease-in-out infinite}.m-curious .hd{animation:gaCu 4s ease-in-out infinite}.ga .q{animation:gaHp 1.2s infinite}
+.ga .dream{animation:gaBr 3s ease-in-out infinite}.m-proud .hd{animation:gaPr 3s ease-in-out infinite}.ga .star{transform-origin:center;animation:gaSt 1.6s ease-in-out infinite}
+.ga .cup{animation:gaSip 4s ease-in-out infinite}.ga .stm{animation:gaZz 2s ease-in infinite}
+}
+@keyframes gaBr{50%{transform:translateY(.7px)}}@keyframes gaBl{0%,94%,100%{transform:scaleY(0)}97%{transform:scaleY(1)}}@keyframes gaHp{50%{transform:translateY(-2.2px) rotate(2deg)}}
+@keyframes gaEl{to{transform:rotate(9deg)}}@keyframes gaEr{to{transform:rotate(-9deg)}}@keyframes gaCn{50%{transform:translateY(-24px) scaleX(.2)}}@keyframes gaBo{0%,100%{transform:rotate(6deg) translateY(2px)}50%{transform:rotate(8deg) translateY(3px)}}
+@keyframes gaLk{0%,45%{transform:translateX(-1.8px)}55%,100%{transform:translateX(.8px)}}@keyframes gaDr{to{transform:translateY(-1.6px) rotate(3deg)}}@keyframes gaAn{0%,60%,100%{transform:none}66%,78%{transform:rotate(-4deg)}72%,84%{transform:rotate(4deg)}}
+@keyframes gaFl{0%,20%,34%,100%{transform:none}24%,30%{transform:rotate(16deg)}27%{transform:rotate(-6deg)}}@keyframes gaBu{50%{transform:rotate(3deg) translateY(1px)}}@keyframes gaRd{from{transform:translate(-1.6px,1px)}to{transform:translate(.5px,1px)}}
+@keyframes gaPn{from{transform:rotate(-7deg)}to{transform:rotate(7deg) translateX(3px)}}@keyframes gaSl{0%{transform:none}70%{transform:rotate(9deg) translateY(4px)}78%,100%{transform:none}}@keyframes gaZz{0%{opacity:0;transform:translateY(4px)}40%{opacity:1}100%{opacity:0;transform:translateY(-7px)}}
+@keyframes gaSh{from{transform:translateX(-.5px)}to{transform:translateX(.5px)}}@keyframes gaHm{25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}@keyframes gaCu{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(9deg)}}
+@keyframes gaPr{50%{transform:translateY(-2.5px) rotate(-3deg)}}@keyframes gaSt{50%{transform:scale(1.25)}}@keyframes gaSip{0%,50%,100%{transform:none}65%,80%{transform:translate(-9px,-7px) rotate(-14deg)}}@keyframes gaPk{40%{transform:translateY(-8px)}}
+@keyframes gaMx{0%,100%{transform:none;filter:none}25%{transform:scale(1.12,.86) rotate(-4deg)}50%{transform:scale(.72,1.2);filter:hue-rotate(80deg) blur(5px)}75%{transform:scale(1.15,.85) rotate(4deg)}}
+
+:root{color-scheme:dark;--vault:#0E2620;--deep:#091a16;--moss:#17402f;--line:#2c5547;--gold:#E2B54C;--hi:#FBE3A0;--parch:#ECE6D8;--mist:#C4BBA3;--paper:#F1E6CB;--ink:#2a2114;--rule:#cdbb91;--ok:#8FD3A8}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--vault);color:var(--parch);font:500 17px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(48px,6.5vw,96px) max(4vw,20px)}.in{max-width:1240px;margin:0 auto}
+h1,h2,h3,p,ol,ul{margin:0}
+h1,h2,h3{font-family:Manrope,system-ui,sans-serif;font-weight:800;text-wrap:balance}
+h1{font-size:clamp(33px,4.3vw,56px);line-height:1.08;letter-spacing:-.028em}
+h2{font-size:clamp(27px,3.2vw,40px);line-height:1.15;letter-spacing:-.02em}h3{font-size:18px;line-height:1.3}
+a{color:var(--gold)}:focus-visible{outline:3px solid var(--hi);outline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer}.mist{color:var(--mist)}
+header{display:flex;align-items:center;gap:12px;padding:14px max(4vw,20px);background:var(--vault)}
+header>a.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font:800 19px/1 Cinzel,Georgia,serif;letter-spacing:.08em;color:var(--gold);margin-right:auto}header .logo svg{width:44px;height:44px}
+header nav{display:flex;gap:26px;margin-right:12px}header nav a,header .have{color:var(--parch);text-decoration:none;font-weight:700;font-size:16px;min-height:44px;display:flex;align-items:center}header nav a:hover,header .have:hover{color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border:0;border-radius:12px;background:var(--gold);color:#1d1405;font-weight:800;text-decoration:none}.btn:hover{background:var(--hi)}
+.btn.s{min-height:44px;padding:0 18px;font-size:16px}.btn.o{background:none;border:1px solid var(--gold);color:var(--gold)}
+.gob{display:block;border:0;background:none;padding:0;width:100%;touch-action:manipulation}.gob svg{display:block;width:100%;overflow:visible}.gob.poked{animation:gaPk .3s ease}
+.off .ga *,.off.vault *{animation-play-state:paused!important}
+.bub{background:#fff;color:#16211d;border-radius:16px;padding:12px 16px;font-size:16px;line-height:1.4;font-weight:700}
+
+/* hero: the counter */
+.hero{background:radial-gradient(60% 95% at 74% 50%,#21533f,var(--vault) 72%);padding:clamp(16px,2vw,28px) max(4vw,20px) 0}
+.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,4vw,64px);align-items:end}
+.say{display:flex;flex-direction:column;gap:22px;align-items:flex-start;align-self:center;padding-bottom:32px}.say p{max-width:46ch;font-size:18px}.say small{font-size:15px;color:var(--mist)}
+.desk{position:relative;padding-bottom:26px}.vault{display:block;border:0;background:none;padding:0;width:74%;margin-left:26%;touch-action:manipulation}.vault>svg{display:block;width:100%;overflow:visible}
+.hbub{position:absolute;left:0;top:27%;width:36%;max-width:230px;z-index:2}.hbub::after{content:"";position:absolute;right:-9px;top:20px;border:10px solid transparent;border-left-color:#fff;border-right:0}
+.vault .lids{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0)}.vault circle[fill="#1a1208"]{translate:var(--ex,0) var(--ey,0)}.vault .stampg{opacity:0;transform-box:fill-box;transform-origin:center}.vault .head,.vault .earL,.vault .earR,.vault .quill,.vault .nif,.vault .owl,.vault .wl,.vault .wr,.vault .fl{transform-box:fill-box}.vault .earL{transform-origin:100% 70%}.vault .earR{transform-origin:0 70%}.vault .head{transform-origin:50% 100%}.vault .quill{transform-origin:0 100%}.vault .wl{transform-origin:100% 0}.vault .wr{transform-origin:0 0}.vault .fl{transform-origin:50% 100%}
+@media(prefers-reduced-motion:no-preference){.vault .lids{animation:vb 4.6s infinite}.vault .head{animation:vh 5s ease-in-out infinite}.vault .earL{animation:vel 5.2s infinite}.vault .earR{animation:ver 7.1s infinite}.vault .quill{animation:vq .5s ease-in-out infinite alternate}.vault .fl{animation:vf .9s ease-in-out infinite alternate}.vault .nif{animation:vn 9s ease-in-out infinite}
+.vault.owlup .owl{animation:vo 1s ease-in-out}.vault.owlup .wl{animation:vw .16s linear 6 alternate}.vault.owlup .wr{animation:vv .16s linear 6 alternate}.vault.done .stampg{animation:vs 1.7s ease both}.vault.poked .head{animation:vp .5s ease 2}.vault.poked .earL{animation:vel2 .2s 5 alternate}.vault.poked .earR{animation:ver2 .2s 5 alternate}}
+@keyframes vb{0%,93%,100%{transform:scaleY(0)}96%{transform:scaleY(1)}}@keyframes vh{40%{transform:rotate(-2.5deg) translateY(1px)}75%{transform:rotate(2deg)}}@keyframes vel{0%,80%,100%{transform:none}85%,93%{transform:rotate(9deg)}89%{transform:rotate(-4deg)}}@keyframes ver{0%,60%,100%{transform:none}65%,73%{transform:rotate(-9deg)}69%{transform:rotate(4deg)}}
+@keyframes vel2{to{transform:rotate(16deg)}}@keyframes ver2{to{transform:rotate(-16deg)}}@keyframes vp{40%{transform:translateY(-9px) rotate(4deg)}}@keyframes vq{from{transform:rotate(-5deg)}to{transform:rotate(6deg) translateX(4px)}}@keyframes vf{to{transform:scaleY(1.25)}}@keyframes vn{0%,45%,100%{transform:translateY(16px)}55%,90%{transform:none}}
+@keyframes vo{40%{transform:translateY(-16px)}}@keyframes vw{to{transform:rotate(38deg)}}@keyframes vv{to{transform:rotate(-38deg)}}@keyframes vs{0%{opacity:0;transform:scale(1.8)}18%,75%{opacity:1;transform:rotate(-5deg)}100%{opacity:0;transform:rotate(-5deg)}}
+.sms{position:absolute;left:0;top:4%;width:44%;max-width:250px;z-index:3;background:#dff3e6;color:#16211d;border-radius:16px 16px 16px 4px;padding:11px 15px;font-size:15px;line-height:1.4;transform:rotate(-3deg);box-shadow:0 14px 30px #0006}.sms b{display:block;font-size:13px;color:#3f5a4c}
+.sms.em{background:#fff;border-radius:4px;border-top:5px solid #b4463c}.sms.em b{color:#8a2f27}
+.sms.fly{animation:fly 1s cubic-bezier(.5,0,.7,.4) both}@keyframes fly{35%{transform:rotate(4deg) translateY(-8px)}100%{transform:translate(120%,230px) rotate(24deg) scale(.25);opacity:0}}
+.sms.drop{animation:drop .5s cubic-bezier(.2,.9,.3,1.2) both}@keyframes drop{from{transform:translateY(-90px) rotate(-16deg);opacity:0}}
+.book{position:absolute;left:0;bottom:0;width:54%;z-index:2;background:var(--paper);color:var(--ink);border-radius:8px 8px 0 0;padding:12px 18px 8px;height:176px;overflow:hidden;box-shadow:0 -10px 34px #0006}
+.book div{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--rule);font-size:16px;line-height:1.35}.book em{font-style:normal;color:#5d4d2e;font-size:14px;display:block}.book b{font-variant-numeric:tabular-nums}
+.book .new{background:#f7d98a;margin:0 -18px;padding-inline:18px;animation:ink .5s both}@keyframes ink{from{height:0;padding-block:0;color:transparent}}
+.plank{height:18px;background:linear-gradient(#8a5a2c,#5a3819)}
+
+.pair{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(20px,5vw,80px);align-items:center}.warn{max-width:68ch;margin:28px 0}
+.sw{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:18px}.sw button{border:0;background:none;padding:0 16px;min-height:44px;font-size:15px;font-weight:700}.sw [aria-pressed=true]{background:var(--gold);color:#1d1405}
+.room{min-height:calc(100vh - 76px);display:grid;align-items:center}.room .pair{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);width:100%}
+.guard{display:flex;flex-direction:column;gap:14px;align-items:center}.guard .gob{max-width:360px}.guard .bub{max-width:34ch;text-align:center}
+form,.stack{display:flex;flex-direction:column;gap:16px}label{font-weight:700;display:block}label small{display:block;font-weight:500;font-size:15px;color:var(--mist)}
+input[type=text],input[type=email]{width:100%;min-height:52px;margin-top:6px;border-radius:12px;border:1px solid #6d9585;background:var(--deep);color:var(--parch);padding:0 14px;font:500 16px Manrope,system-ui,sans-serif}
+.err{color:#F2A097;font-weight:700;min-height:1.5em}#sentH:focus{outline:0}.trap{position:absolute;left:-9999px}.btn:disabled{opacity:.55;cursor:default}
+/* how it works: the real screens */
+.how{background:var(--paper);color:var(--ink)}.how .in>p{color:#54472e;margin-top:8px}
+.show{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(24px,3.5vw,56px);margin-top:36px;align-items:start}
+.tabs{display:flex;flex-direction:column}.tabs button{text-align:left;border:0;border-top:1px solid var(--rule);background:none;padding:15px 14px;min-height:56px}.tabs button:last-child{border-bottom:1px solid var(--rule)}
+.tabs b{display:block;font-size:18px}.tabs span{display:none;color:#54472e;font-size:16px}.tabs [aria-selected=true]{background:var(--moss);color:var(--parch);border-color:var(--moss);border-radius:10px}.tabs [aria-selected=true] span{display:block;color:var(--parch)}
+.stage{position:relative;padding:0 9% 6% 0}
+.lap{background:#22292a;border-radius:16px 16px 0 0;padding:12px 12px 14px}.lap img{display:block;width:100%;aspect-ratio:16/10;border-radius:5px}
+.base{height:15px;margin:0 -4%;background:linear-gradient(#aab2af,#6d7673);border-radius:2px 2px 14px 14px}
+.ph{position:absolute;right:0;bottom:0;width:25%;background:#1b2122;border-radius:clamp(14px,2vw,28px);padding:clamp(4px,.55vw,8px);box-shadow:0 18px 40px #0007}.ph img{display:block;width:100%;aspect-ratio:390/800;border-radius:clamp(10px,1.6vw,21px)}
+.guide1{display:flex;align-items:center;gap:16px;margin-top:22px}.guide1 .gob{width:96px;flex:none}.guide1 .bub{background:#fff;max-width:46ch}
+.looks{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:4px}.how .sw{border-color:#a8935f}
+.cast{position:absolute;inset:0;z-index:4;display:grid;place-items:center;font:italic 700 64px Georgia,serif;color:#fff3c4;text-shadow:0 0 22px #E2B54C,0 2px 8px #000;pointer-events:none;animation:cast 1.3s ease both}@keyframes cast{0%{opacity:0;transform:scale(.7)}30%,65%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-14px)}}
+.snitch{position:absolute;z-index:5;width:76px;height:76px;margin:-38px 0 0 -38px;border:0;background:none;padding:0;animation:snitchFly 32s ease-in-out infinite}.snitch svg{width:60px;height:33px;filter:drop-shadow(0 2px 3px #0009)}.snitch .w{transform-origin:center;animation:flap .12s linear infinite alternate}@keyframes flap{to{transform:scaleY(.3)}}
+@keyframes snitchFly{0%{left:2%;top:40%}9%,13%{left:20%;top:30%}22%,26%{left:45%;top:52%}35%,39%{left:72%;top:32%}48%,52%{left:55%;top:62%}61%,65%{left:28%;top:45%}74%,78%{left:60%;top:28%}87%,91%{left:80%;top:55%}100%{left:2%;top:40%}}
+.paper{background:#d9c69b;color:var(--ink);padding-bottom:0}.paper .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:center}.paper .t{display:flex;flex-direction:column;gap:16px;padding-bottom:clamp(48px,6.5vw,96px)}.paper p{max-width:44ch}.paper img{display:block;width:100%;max-width:600px;height:auto;margin:0 auto;box-shadow:0 0 0 1px #b7a26f,0 24px 60px #4a381288;transform:rotate(1.2deg);transform-origin:50% 100%}
+.minds .more{margin-top:28px}
+.odd{background:var(--deep)}.odd .in>p{max-width:60ch;margin-top:12px}.reel{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,2vw,30px);margin:36px 0 44px}.reel figure{margin:0;display:flex;flex-direction:column;gap:14px}.reel .f{background:#1b2122;border:1px solid #3a4644;border-radius:26px;padding:7px}.reel .f{display:block;width:100%;position:relative;cursor:pointer}.reel .f::after{content:"";position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px;border-radius:50%;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z' fill='%231d1405'/%3E%3C/svg%3E") center/38px no-repeat;box-shadow:0 6px 20px #000a}.reel .f:hover::after{background-color:var(--hi)}.reel .f[aria-pressed=true]::after{display:none}.reel .f[aria-pressed=true]{border-color:var(--gold)}
+.reel img{display:block;width:100%;aspect-ratio:300/615;border-radius:20px;background:#0E2620}.reel figcaption b{display:block;font-size:18px}.reel figcaption{color:var(--mist);font-size:16px;line-height:1.45}.reel figcaption b{color:var(--parch)}
+.more{list-style:none;padding:0;columns:2;column-gap:clamp(24px,5vw,72px)}.more li{break-inside:avoid;padding:14px 0;border-top:1px solid var(--line)}.more b{color:var(--hi)}
+.note{font-size:14px;color:#54472e;margin-top:16px!important}
+
+/* the staff */
+.staff{background:var(--moss);padding-bottom:0}.staff .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end}
+.staff .card{min-height:128px;display:flex;flex-direction:column;gap:4px;justify-content:center}.staff .card b{font-size:20px;color:var(--hi)}
+.shelf{grid-column:1/-1;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:clamp(6px,1.4vw,22px);align-items:end;margin-top:44px}
+.shelf .gob{opacity:.86;transition:transform .2s}.shelf .gob:hover,.shelf .gob[aria-pressed=true]{opacity:1;transform:scale(1.13);transform-origin:50% 100%}
+.own{position:relative}.own::before{content:"Surprise me";position:absolute;left:50%;top:-30px;transform:translateX(-50%);background:var(--gold);color:#1d1405;border-radius:8px;padding:2px 10px;font-weight:800;font-size:14px;white-space:nowrap}.mix svg{animation:gaMx 1.8s ease-in-out both}
+.names{background:#5a3819}.names .in{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:clamp(6px,1.4vw,22px);font-size:14px;font-weight:700;text-align:center;padding:8px 0;color:var(--hi)}.names{padding-inline:max(4vw,20px)}
+
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:30px;border:1px solid var(--line);border-radius:16px;overflow:hidden}.two>div{padding:26px;display:flex;flex-direction:column;gap:8px}.two>div+div{border-left:1px solid var(--line)}.two h3{font-size:22px}
+.path{list-style:none;padding:0;margin:34px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;counter-reset:s}.path li{counter-increment:s;border-top:3px solid var(--gold);padding-top:16px}.path h3::before{content:counter(s) ". "}.path p{color:var(--mist);margin-top:4px}
+.safe{background:var(--deep)}.safe .in{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}.safe .t{display:flex;flex-direction:column;gap:16px;align-items:flex-start}.safe ul{padding-left:20px;display:flex;flex-direction:column;gap:10px;max-width:66ch}.safe li::marker{color:var(--gold)}
+footer{padding:26px max(4vw,20px) 34px;background:var(--deep);border-top:1px solid var(--line);font-size:15px;color:var(--mist)}footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center}footer p{flex:1 1 340px}footer a{display:inline-flex;align-items:center;min-height:44px}
+
+@media(max-width:1000px){header nav,.names{display:none}.desk{padding-top:60px}.sms{top:0;font-size:14px}.hbub{top:31%;font-size:14px;padding:9px 12px;line-height:1.35}.book{height:120px;width:58%}.show{grid-template-columns:minmax(0,1fr)}.stage{order:-1}.path{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){
+ .hero .in,.staff .in,.safe .in,.pair,.room .pair,.two,.path{grid-template-columns:minmax(0,1fr)}.say{padding-bottom:0;gap:16px}.say .btn{width:100%}.vault{width:88%;margin-left:12%}.desk{padding-bottom:120px}.desk{padding-top:84px}.hbub{top:25%;width:40%}.sms{width:56%}.book{width:100%;height:176px}
+ header .have{display:none}header .btn{padding:0 12px;font-size:15px;white-space:nowrap}header>a.logo{font-size:16px;gap:9px}.logo svg{width:32px!important}
+ .stage{padding:0}.lap,.base{display:none}.ph{position:static;width:250px;margin:0 auto;border-radius:30px;padding:8px}.ph img{border-radius:22px}
+ .shelf{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:52px 8px 0}.own{order:-1}.shelf .gob{flex:0 0 112px;scroll-snap-align:center}.names{display:none}.staff+.plank{display:block}
+ .paper .in{grid-template-columns:minmax(0,1fr)}.paper .t{padding-bottom:8px}.more{columns:1}.reel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding-inline:20px}.reel figure{flex:0 0 210px;scroll-snap-align:center}.stage{width:250px;margin:0 auto!important}
+ .two>div+div{border-left:0;border-top:1px solid var(--line)}.safe .gob{max-width:190px}
+ 
+}
+@media(max-width:720px){.guard .gob{max-width:130px}.room{align-items:start}.room.band{padding-top:20px}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="#top"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 100 100" aria-hidden="true">
+  
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FBE3A0"/><stop offset=".35" stop-color="#E2B54C"/>
+      <stop offset=".7" stop-color="#B8892E"/><stop offset="1" stop-color="#7A5A1C"/>
+    </linearGradient>
+    <linearGradient id="goldIn" x1="1" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#F6D78A"/><stop offset=".5" stop-color="#C99A38"/><stop offset="1" stop-color="#6E5019"/>
+    </linearGradient>
+    <radialGradient id="steel" cx="38%" cy="32%" r="78%">
+      <stop offset="0" stop-color="#36443F"/><stop offset=".55" stop-color="#1F2A26"/><stop offset="1" stop-color="#0F1714"/>
+    </radialGradient>
+    <radialGradient id="plate" cx="40%" cy="35%" r="75%">
+      <stop offset="0" stop-color="#2B3833"/><stop offset="1" stop-color="#121A17"/>
+    </radialGradient>
+    <g id="spoke">
+      <rect x="48.7" y="31.5" width="2.6" height="37" rx="1.3" fill="url(#gold)"/>
+      <circle cx="50" cy="31" r="2.7" fill="url(#gold)"/>
+      <circle cx="50" cy="69" r="2.7" fill="url(#gold)"/>
+      <circle cx="49.3" cy="30.3" r=".9" fill="#FFF3CF" opacity=".7"/>
+      <circle cx="49.3" cy="68.3" r=".9" fill="#FFF3CF" opacity=".7"/>
+    </g>
+    
+  </defs>
+
+  
+  <g fill="url(#gold)">
+    <rect x="11.5" y="36" width="6" height="10" rx="2"/>
+    <rect x="11.5" y="54" width="6" height="10" rx="2"/>
+  </g>
+  <g stroke="#5C4415" stroke-width=".5">
+    <line x1="11.5" y1="41" x2="17.5" y2="41"/><line x1="11.5" y1="59" x2="17.5" y2="59"/>
+  </g>
+
+  
+  <circle cx="50" cy="50" r="38" fill="url(#gold)"/>
+  <circle cx="50" cy="50" r="35.6" fill="url(#goldIn)"/>
+  <circle cx="50" cy="50" r="36.8" fill="none" stroke="#5C4415" stroke-width=".9" stroke-linecap="round" stroke-dasharray="0 7.226"/>
+  <circle cx="50" cy="50" r="38" fill="none" stroke="#FFF3CF" stroke-opacity=".35" stroke-width=".5" stroke-dasharray="40 200" transform="rotate(195 50 50)"/>
+
+  
+  <circle cx="50" cy="50" r="33.6" fill="url(#steel)"/>
+  <circle cx="50" cy="50" r="33.6" fill="none" stroke="#0A0C0F" stroke-width="1"/>
+  <circle cx="50" cy="50" r="31" fill="none" stroke="#000" stroke-opacity=".35" stroke-width=".6"/>
+  <circle cx="50" cy="50" r="30.4" fill="none" stroke="#fff" stroke-opacity=".07" stroke-width=".6"/>
+  
+  <circle class="bolts" cx="50" cy="50" r="27.4" fill="none" stroke="#3E2E0C" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 14.346"/>
+  <circle class="bolts" cx="50" cy="50" r="27.4" fill="none" stroke="url(#gold)" stroke-width="3" stroke-linecap="round" stroke-dasharray="0 14.346"/>
+
+  
+  <circle cx="50" cy="50" r="22" fill="url(#plate)" stroke="url(#gold)" stroke-width=".9"/>
+  <circle cx="50" cy="50" r="20.2" fill="none" stroke="#D8AE4C" stroke-opacity=".75" stroke-width="1.6" stroke-dasharray=".35 2.8"/>
+
+  
+  <g class="wheel">
+    <use xlink:href="#spoke" href="#spoke"/>
+    <use xlink:href="#spoke" href="#spoke" transform="rotate(60 50 50)"/>
+    <use xlink:href="#spoke" href="#spoke" transform="rotate(120 50 50)"/>
+    <circle cx="50" cy="50" r="14" fill="none" stroke="url(#gold)" stroke-width="2.3"/>
+    <circle cx="50" cy="50" r="12.7" fill="none" stroke="#000" stroke-opacity=".35" stroke-width=".5"/>
+    <circle cx="50" cy="50" r="6.4" fill="url(#gold)"/>
+    <circle cx="50" cy="50" r="4.3" fill="url(#plate)" stroke="#5C4415" stroke-width=".4"/>
+    <path d="M50 47.4a1.25 1.25 0 0 1 1.25 1.25c0 .45-.25.85-.6 1.05l.55 2.7h-2.4l.55-2.7a1.25 1.25 0 0 1-.6-1.05A1.25 1.25 0 0 1 50 47.4z" fill="#F0CF6E"/>
+  </g>
+</svg>
+GRINGOTTS</a><nav><a href="#how">How it works</a><a href="#prophet">Daily Prophet</a><a href="#odd">The magic</a><a href="#staff">The goblins</a><a href="#safe">Privacy</a></nav><a class="have open" href="./?change">Open my vault</a><a class="btn s" href="#ask">Ask for a vault</a></header>
+
+<main id="top">
+<section class="hero"><div class="in">
+  <div class="say"><h1>Your bank reports every spend. Our goblins write it down.</h1>
+    <p>Gringotts is a private expense tracker for family and friends. It reads your bank's SMS, its emails and your card statements, and keeps one tidy record in your own Google account.</p>
+    <a class="btn" href="#ask">Ask for a vault</a><small>For family and friends. A real person says yes to each request.</small></div>
+  <div class="desk"><button class="vault" id="hero" aria-label="Poke the goblin in his vault"><svg viewBox="-12 -2 330 394" aria-hidden="true">
+      <defs><radialGradient id="rg" cx="50%" cy="55%" r="55%"><stop offset="0" stop-color="#f1d68a" stop-opacity=".45"/><stop offset="1" stop-color="#f1d68a" stop-opacity="0"/></radialGradient></defs>
+      <path d="M28 300 V110 Q28 22 150 22 Q272 22 272 110 V300 Z" fill="#12302A" stroke="#9C7424" stroke-width="2"/>
+      <clipPath id="archclip"><path d="M28 300 V110 Q28 22 150 22 Q272 22 272 110 V300 Z"/></clipPath>
+      <rect x="108" y="9" width="84" height="25" rx="4" fill="#E2B54C" stroke="#5C4415" stroke-width="1.3"/><circle cx="113" cy="21.5" r="1.4" fill="#5C4415"/><circle cx="187" cy="21.5" r="1.4" fill="#5C4415"/>
+      <text x="150" y="26" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-size="13" font-weight="800" fill="#2A1E05">VAULT 713</text>
+      <g class="vscene" clip-path="url(#archclip)">
+            <ellipse cx="150" cy="170" rx="125" ry="115" fill="url(#rg)"/>
+      <g stroke="#3a2a12" stroke-width="5"><path d="M48 92 H252"/><path d="M48 138 H252"/></g>
+      <g fill="#E2B54C" stroke="#7a5a1c" stroke-width=".8">
+        <rect x="58" y="78" width="14" height="4" rx="2"/><rect x="58" y="74" width="14" height="4" rx="2"/><rect x="59" y="70" width="14" height="4" rx="2"/>
+        <rect x="78" y="78" width="14" height="4" rx="2"/><rect x="78" y="74" width="14" height="4" rx="2"/>
+        <rect x="206" y="78" width="14" height="4" rx="2"/><rect x="207" y="74" width="14" height="4" rx="2"/><rect x="206" y="70" width="14" height="4" rx="2"/><rect x="206" y="66" width="14" height="4" rx="2"/>
+        <rect x="228" y="78" width="14" height="4" rx="2"/>
+        <rect x="62" y="124" width="14" height="4" rx="2"/><rect x="224" y="124" width="14" height="4" rx="2"/><rect x="224" y="120" width="14" height="4" rx="2"/>
+      </g>
+      <g fill="#5a3f1a"><rect x="100" y="112" width="26" height="22" rx="2"/><rect x="176" y="116" width="22" height="18" rx="2"/></g>
+      <g fill="#E2B54C"><rect x="111" y="120" width="4" height="5"/><rect x="185" y="122" width="4" height="5"/></g>
+      <g transform="translate(50 128)">
+        <svg class="rgob" x="16" y="-19" width="167" height="167" viewBox="0 0 100 100">
+          <defs><linearGradient id="gsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86ab7f"/><stop offset="1" stop-color="#557852"/></linearGradient>
+            <linearGradient id="gea" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7d9f76"/><stop offset="1" stop-color="#55764f"/></linearGradient></defs>
+          <path d="M14 100 Q18 80 50 76 Q82 80 86 100 Z" fill="#1c2620" stroke="#2c3d32" stroke-width="1.2"/><path d="M40 78 L50 100 L60 78 Z" fill="#6b4f22"/>
+          <path d="M42 77 L50 85 L58 77 L54 74 L50 78 L46 74 Z" fill="#EADBB8"/><circle cx="50" cy="90" r="1.3" fill="#E2B54C"/>
+          <g class="head">
+            <g class="earL"><path d="M34 46 C23 40 13 32 2 21 C6 34 13 47 21 56 C25 61 30 64 35 64 Z" fill="url(#gea)" stroke="#3b5636" stroke-width="2" stroke-linejoin="round"/><path d="M31 49 C23 44 15 37 8 29 C12 39 18 48 25 55 C27 57 30 58 32 58 Z" fill="#a9786a" opacity=".55"/></g>
+            <g class="earR"><path d="M66 46 C77 40 87 32 98 21 C94 34 87 47 79 56 C75 61 70 64 65 64 Z" fill="url(#gea)" stroke="#3b5636" stroke-width="2" stroke-linejoin="round"/><path d="M69 49 C77 44 85 37 92 29 C88 39 82 48 75 55 C73 57 70 58 68 58 Z" fill="#a9786a" opacity=".55"/><circle cx="83" cy="57" r="2.6" fill="none" stroke="#E2B54C" stroke-width="1.4"/></g>
+            <path d="M50 28 C66 28 75 40 74 55 C73 68 63 78 50 78 C37 78 27 68 26 55 C25 40 34 28 50 28 Z" fill="url(#gsk)" stroke="#3b5636" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M33 43 C36 34 43 30 50 30" stroke="#a9c9a0" stroke-width="1.4" fill="none" opacity=".7" stroke-linecap="round"/>
+            <path d="M40 37.5 Q50 34.5 60 37.5 M42.5 41 Q50 39 57.5 41" stroke="#3e5a3b" stroke-width=".8" fill="none"/>
+            <path d="M36 46 L46 48.5 M64 46 L54 48.5" stroke="#22301f" stroke-width="2.4" stroke-linecap="round"/>
+            <ellipse cx="43" cy="53" rx="3.3" ry="2.6" fill="#f3ead0"/><ellipse cx="57" cy="53" rx="3.3" ry="2.6" fill="#f3ead0"/>
+            <circle cx="43.6" cy="54" r="1.7" fill="#1a1208"/><circle cx="57.6" cy="54" r="1.7" fill="#1a1208"/>
+            <g class="lids"><ellipse cx="43" cy="53" rx="3.9" ry="3.1" fill="#6f9468"/><ellipse cx="57" cy="53" rx="3.9" ry="3.1" fill="#6f9468"/></g>
+            <circle cx="43" cy="53" r="6" fill="#fbe3a0" fill-opacity=".14" stroke="#E2B54C" stroke-width="1.5"/><circle cx="57" cy="53" r="6" fill="#fbe3a0" fill-opacity=".14" stroke="#E2B54C" stroke-width="1.5"/>
+            <path d="M49 53 h2 M37 52 L31 50 M63 52 L69 50" stroke="#E2B54C" stroke-width="1.1"/>
+            <path class="rglint" d="M53 48.5 l3.5 3.5" stroke="#fff6d8" stroke-width="1.5" stroke-linecap="round" opacity="0"/>
+            <path d="M50 54 C55 58 57.5 64 52.5 67 C50.5 68 48 66.5 49 63 Z" fill="#4c6b4a"/>
+            <path d="M43 70.5 Q50 73.5 58 69.5" stroke="#22301f" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+          </g>
+        </svg>
+        <rect x="14" y="136" width="172" height="34" rx="3" fill="#4a3519"/>
+        <path d="M54 131 L100 125 L146 131 L146 141 L54 141 Z" fill="#EADBB8"/>
+        <path d="M100 125 L100 141" stroke="#b9a983" stroke-width="1"/>
+        <g stroke="#6b5a3a" stroke-width="1.1" fill="none"><path class="ink" d="M106 130 h32"/><path class="ink" d="M106 133.5 h28"/><path class="ink" d="M106 137 h32"/></g>
+        <path d="M62 131 h28 M62 134.5 h22 M62 138 h26" stroke="#9c8c6a" stroke-width="1"/>
+        <g fill="#E2B54C" stroke="#7a5a1c" stroke-width=".8">
+          <rect x="24" y="128" width="18" height="4" rx="2"/><rect x="24" y="124" width="18" height="4" rx="2"/><rect x="25" y="120" width="18" height="4" rx="2"/><rect x="24" y="116" width="18" height="4" rx="2"/>
+          <rect x="158" y="128" width="18" height="4" rx="2"/><rect x="159" y="124" width="18" height="4" rx="2"/>
+        </g>
+        <g id="coins" fill="#FBE3A0" stroke="#7a5a1c" stroke-width=".8"></g>
+        <g class="quill"><path d="M140 132 L164 92 Q170 86 168 98 L144 134 Z" fill="#EADBB8"/><circle cx="141" cy="132" r="5.5" fill="#5d7f59"/></g>
+        <g class="stampg"><rect x="66" y="122" width="60" height="18" rx="2" fill="rgba(192,57,43,.12)" stroke="#c0392b" stroke-width="2"/><text x="96" y="135" text-anchor="middle" font-family="Cinzel,serif" font-weight="800" font-size="10" fill="#c0392b" letter-spacing="1.5">ENTERED</text></g>
+      </g>
+      </g>
+      <g class="vscene">
+        <rect x="14" y="300" width="272" height="13" rx="2" fill="#1b4438" stroke="#9C7424"/><rect x="0" y="313" width="300" height="15" rx="2" fill="#173a30" stroke="#9C7424"/>
+        <ellipse cx="150" cy="381" rx="160" ry="9" opacity=".22"/>
+        <g transform="translate(-40 -106) scale(1.62)"><g><path d="M33 276 q-4 22 14 22 q18 0 14 -22z" fill="#1a1f1d" stroke="#3b4a44"/><ellipse cx="47" cy="276" rx="15" ry="4" fill="#2a332f" stroke="#3b4a44"/><ellipse cx="38" cy="275" rx="4.5" ry="1.9" fill="#E2B54C" stroke="#7a5a1c" stroke-width=".5"/><ellipse cx="45" cy="273" rx="4.5" ry="1.9" fill="#E2B54C" stroke="#7a5a1c" stroke-width=".5"/><ellipse cx="52" cy="274" rx="4.5" ry="1.9" fill="#E2B54C" stroke="#7a5a1c" stroke-width=".5"/><ellipse cx="57" cy="276" rx="4.5" ry="1.9" fill="#E2B54C" stroke="#7a5a1c" stroke-width=".5"/><ellipse cx="42" cy="271" rx="4.5" ry="1.9" fill="#E2B54C" stroke="#7a5a1c" stroke-width=".5"/><ellipse cx="49" cy="270" rx="4.5" ry="1.9" fill="#E2B54C" stroke="#7a5a1c" stroke-width=".5"/></g></g>
+        <g transform="translate(-78 -58) scale(1.3)"><circle cx="82" cy="112" r="24" fill="url(#rg)" opacity=".8"/><path d="M82 94 v6" stroke="#8A6A28" stroke-width="1.6"/><path d="M75 100 h14 l2 18 h-18z" fill="#13231d" stroke="#E2B54C" stroke-width="1.3"/><path d="M73 118 h18" stroke="#E2B54C" stroke-width="2.4"/><path class="fl" d="M82 104 q5 6 0 11 q-5 -5 0 -11" fill="#FFD977"/><path d="M82 109 q2 3 0 5 q-2 -2 0 -5" fill="#FFF6D8"/></g>
+        <g transform="translate(52 148) scale(1.7)"><g class="nif"><path d="M99 116 q0 -18 14 -18 q14 0 14 18z" fill="#2B2A33" stroke="#15141a"/><ellipse cx="113" cy="109" rx="8" ry="3.6" fill="#D9A98B" stroke="#8a614a"/><circle cx="108" cy="103" r="1.8" fill="#fff"/><circle cx="118" cy="103" r="1.8" fill="#fff"/><circle cx="108.4" cy="103.2" r="1" fill="#000"/><circle cx="118.4" cy="103.2" r="1" fill="#000"/><ellipse cx="124" cy="114" rx="5" ry="2.1" fill="#E2B54C" stroke="#7a5a1c" stroke-width=".6"/><path d="M118 116 q3 -4 5 -2" stroke="#D9A98B" stroke-width="2.4" fill="none"/></g><rect x="98" y="114" width="30" height="21" rx="2" fill="#5a3f1a" stroke="#3a2a12"/><rect x="111" y="121" width="4" height="5" fill="#E2B54C"/></g>
+        <g id="floor"></g>
+        <g id="owl" transform="translate(226 6) scale(1.15)"><g class="owl"><g class="wl"><path d="M4 14 q-15 2 -17 19 q6 -3 8 1 q3 -4 7 0 q2 -9 2 -20z" fill="#D6C7A2" stroke="#7d6c48"/><path d="M-8 26 q5 -6 10 -7 M-3 30 q3 -5 6 -6" stroke="#a8976c" fill="none"/></g><g class="wr"><path d="M28 14 q15 2 17 19 q-6 -3 -8 1 q-3 -4 -7 0 q-2 -9 -2 -20z" fill="#D6C7A2" stroke="#7d6c48"/><path d="M40 26 q-5 -6 -10 -7 M35 30 q-3 -5 -6 -6" stroke="#a8976c" fill="none"/></g><path d="M2 33 q-3 -29 14 -31 q17 2 14 31 q-14 6 -28 0z" fill="#E9DFC8" stroke="#7d6c48"/><path d="M4 6 l3 6 M28 6 l-3 6" stroke="#7d6c48" stroke-width="2"/><path d="M8 22 q3 3 5 0 M14 25 q3 3 5 0 M20 22 q3 3 5 0" stroke="#b7a57c" fill="none"/><g id="eyes"><circle cx="10.5" cy="13" r="4.8" fill="#fff" stroke="#7d6c48"/><circle cx="21.5" cy="13" r="4.8" fill="#fff" stroke="#7d6c48"/><circle cx="10.5" cy="13" r="2.4" fill="#1d1d1d"/><circle cx="21.5" cy="13" r="2.4" fill="#1d1d1d"/><circle cx="11.4" cy="12" r=".8" fill="#fff"/><circle cx="22.4" cy="12" r=".8" fill="#fff"/></g><path d="M14 17 l2 4 l2 -4z" fill="#E2B54C"/><path d="M11 35 v3 M21 35 v3" stroke="#E2B54C" stroke-width="2"/></g><g id="hat"></g></g>
+              </g>
+    </svg></button><div class="sms" id="sms"></div><div class="bub hbub" id="hb"></div><div class="book" id="book"></div></div>
+</div></section><div class="plank"></div>
+
+<section class="band how" id="how"><div class="in"><h2>See it work</h2><p>The same vault on your phone and your laptop, in six looks. Tap a step, then try a look.</p>
+  <div class="show"><div><div class="tabs" role="tablist" id="tabs"></div></div>
+  <div><div class="looks"><div class="sw" id="lk" role="group" aria-label="Style"><button data-s="plain">Plain</button><button data-s="gold">Gold</button><button data-s="gringotts">Gringotts</button></div><div class="sw" id="ld" role="group" aria-label="Light or dark"><button data-s="light">Light</button><button data-s="dark">Dark</button></div></div><div class="stage" id="stage"><div class="lap"><img id="li" alt=""></div><div class="base"></div><div class="ph"><img id="pi" alt=""></div><button class="snitch" id="sn" aria-label="Golden Snitch: catch it" hidden><svg viewBox="0 0 44 24" aria-hidden="true"><ellipse class="w" cx="9" cy="10" rx="9" ry="4" fill="#f4ecd2" opacity=".85"/><ellipse class="w" cx="35" cy="10" rx="9" ry="4" fill="#f4ecd2" opacity=".85"/><circle cx="22" cy="13" r="6.5" fill="#E2B54C"/><path d="M17 11 q5 3 10 0" stroke="#9C7424" stroke-width=".8" fill="none"/></svg></button></div>
+  <div class="guide1"><button class="gob" id="hg" aria-label="Poke this goblin"></button><div class="bub" id="hq"></div></div><p class="note">Real app screens, with made-up spends. In the Gringotts look a Golden Snitch crosses Home once a day. Can you catch this one?</p></div></div>
+</div></section>
+
+<section class="band paper" id="prophet"><div class="in"><div class="t"><h2>Your spending makes the front page</h2><p>Every morning The Daily Prophet lands in your inbox. Yesterday's spends are the headline, your card bills are the forecast, and the goblin has the last word.</p><p>It comes daily, weekly or monthly, at the hour you choose. There is a plain version too, for people who take their news seriously.</p></div><img src="landing/prophet.webp" width="1196" height="1624" loading="lazy" alt="The Daily Prophet email. Headline: 2,388 rupees spent yesterday; HDFC Diners card falls due on 6 December."></div></section>
+
+<section class="band minds"><div class="in"><h2>It remembers what you'd forget</h2><ul class="more"><li><b>What you actually bought.</b> Bills in your Gmail from Swiggy, Uber, Amazon and others are matched to the spend, item by item.</li><li><b>Refunds that never came.</b> They stay on the list until the money is back.</li><li><b>Subscriptions and regular bills.</b> See what's due next, and what didn't turn up.</li><li><b>That one dinner.</b> Search by dish, hotel, driver or amount.</li><li><b>Who should pay.</b> Mark a spend for a parent's or partner's account and collect it later.</li><li><b>Work spends.</b> Gather them with their bills into one claim for the office.</li><li><b>A spare copy.</b> Your record is backed up to your own Drive every week.</li><li><b>Tally, if you use it.</b> The month goes across as entries you check first.</li></ul></div></section>
+
+<section class="band odd" id="odd"><div class="in"><h2>Odd things happen in this bank</h2><p>The Gringotts look has a life of its own. Tap one to watch it. Like it calm? Choose Plain, and the magic stays out of your way.</p><div class="reel" id="reel"></div>
+  <ul class="more"><li><b>The Sorting Hat</b> suggests a category for every new spend.</li><li><b>A Howler</b> arrives when a card is due in three days and still unpaid.</li><li><b>An owl</b> brings each new card statement.</li><li><b>The Remembrall</b> fills with red smoke while you're forgetting something.</li><li><b>The invisibility cloak</b> hides every amount when someone looks over your shoulder.</li><li><b>Polyjuice Potion</b> gives your goblin someone else's face, one day a month.</li></ul></div></section>
+
+<section class="band staff" id="staff"><div class="in"><div><h2>Pick who keeps your books</h2><p style="margin-top:12px;max-width:46ch">Hire one of our nine regulars, or tap Surprise me for a brand-new goblin nobody else has. Yours greets you, nags you about untagged spends and celebrates when the ledger balances.</p></div>
+  <div class="card" id="bio" aria-live="polite"></div><div class="shelf" id="shelf"></div></div></section>
+<div class="plank"></div><div class="names"><div class="in" id="names"></div></div>
+
+<section class="band"><div class="in"><h2>How you get a vault</h2>
+  <ol class="path"><li><h3>Ask</h3><p>Tell us your name and the Gmail address your bank emails arrive in.</p></li><li><h3>Get a yes</h3><p>The person who runs Gringotts checks who you are. You get an email when you're in.</p></li><li><h3>Open your vault</h3><p>Start on a laptop if you can. Your vault is built in your own Google account in a few minutes.</p></li><li><h3>Finish on your phone</h3><p>Scan the code, pick your goblin and connect your bank. About 10 minutes in all.</p></li></ol>
+  <div class="two"><div style="background:var(--moss)"><h3>Android</h3><p>Spends arrive from your bank's SMS within seconds, and from its emails too. SMS need an app called MacroDroid: free for 7 days, then a small one-time payment.</p></div><div><h3>iPhone or iPad</h3><p>Spends arrive from your bank's emails, checked every 15 minutes, and card statements fill the gaps. Automatic SMS isn't ready on iPhone yet, so add anything your bank doesn't email.</p></div></div>
+<p class="warn">Google will say it hasn't verified this app. That's expected for a small app shared among friends, and setup shows you what to tap. Go ahead only if you know the person who sent you here.</p><a class="btn" href="#ask">Ask for a vault</a>
+</div></section>
+
+<section class="band safe" id="safe"><div class="in"><button class="gob" id="grim" aria-label="Poke Grimnob the goblin"></button>
+  <div class="t"><h2>Only you can open your vault</h2><ul><li>Your entries live in a Google Sheet in your own Drive. There is no Gringotts server holding them.</li><li>Nobody else can see them, including the person who shared Gringotts with you.</li><li>Gringotts is not a bank. It never asks for a PIN, an OTP or a net-banking password, and it can't move money.</li><li>When you ask for a vault, we keep only what you type. The privacy page says for how long.</li><li>You can remove its access, or delete everything, whenever you like.</li></ul><p><a href="privacy.html">Read the privacy page</a></p></div>
+</div></section>
+
+<section class="band" id="have" style="background:var(--moss)"><div class="in pair"><div><h2>Already have a vault?</h2><p style="margin-top:10px">Paste your vault link once. It stays on this device.</p></div><a class="btn open" href="./?change">Open my vault</a></div></section>
+<footer><div class="in"><p>A personal project, made by one person for family and friends. Not a bank, a company, or connected to the Harry Potter films or books.</p><a href="privacy.html">Privacy</a><a href="mailto:gringotts-help@googlegroups.com">gringotts-help@googlegroups.com</a></div></footer>
+</main>
+<main id="v-ask" hidden><section class="band room"><div class="in pair"><div class="guard"><div class="bub">Name. And your Gmail. Speak up.</div><button class="gob" id="askg" aria-label="Poke Grimnob the goblin"></button></div>
+  <form id="askf"><h1 style="font-size:clamp(30px,3.4vw,42px)">Ask for a vault</h1><label for="nm">Your name<input id="nm" type="text" autocomplete="name" maxlength="60" required></label><label for="em">Gmail address<small>The one your bank emails arrive in. Your vault opens only with this account.</small><input id="em" type="email" autocomplete="email" maxlength="100" required></label>
+  <label class="trap" aria-hidden="true">Leave this empty<input id="website" type="text" tabindex="-1" autocomplete="off"></label>
+  <button class="btn" id="send">Send my request</button><p class="err" id="askE" role="alert"></p><p class="mist" style="font-size:15px">These go to the person who runs Gringotts, and to nobody else. <a href="privacy.html">Privacy</a></p></form></div></section></main>
+<main id="v-sent" hidden><section class="band room"><div class="in pair"><div class="guard"><div class="bub">I've passed it on. Don't touch anything.</div><button class="gob" id="sentg" aria-label="Poke Ragglewort the goblin"></button></div>
+  <div class="stack"><h1 tabindex="-1" id="sentH" style="font-size:clamp(30px,3.4vw,42px)">Your request is in the queue</h1><p>A person reads every request, so this can take a day or two. When you're in, an email comes to <b id="sentE" style="overflow-wrap:anywhere"></b>. Check Spam if you don't see it.</p><p>You can close this page. The email has the link that opens your vault.</p><p class="mist">Meanwhile, find your laptop, your phone and your Google password.</p></div></div></section></main>
+
+
+<script>
+var GOB_SK=[['#7d9a62','#5f7a48'],['#8aa36f','#6a8352'],['#6f8f75','#52705a'],['#9a9a6a','#77774f'],['#7e8f5a','#606e42'],['#88a08a','#677e69']];
+function gobFace(o){var s=GOB_SK[o.skin][0],d=GOB_SK[o.skin][1],g='';
+ /* 7.40: more detail: shoulders in a tunic with a gold button, shading on one side, forehead lines, cheekbones, a wart, lids and a glint in the eyes, a nostril, a chin */
+ g+='<path d="M9 64 Q11 54 23 51.5 L41 51.5 Q53 54 55 64 Z" fill="#5a3b2a" stroke="#3a2618" stroke-width="1"/><path d="M25 51.5 L32 60 L39 51.5" fill="#e8dcc0" stroke="#b9a988" stroke-width=".8"/><path d="M16 58 Q20 56 23 57 M48 58 Q44 56 41 57" stroke="#3a2618" stroke-width=".8" fill="none"/><circle cx="32" cy="62.3" r="1.1" fill="#E2B54C"/>';
+ if(!o.ear)g+='<path d="M20 26 L2 16 L10 35 L20 39 Z" fill="'+s+'" stroke="'+d+'" stroke-width="1.2" stroke-linejoin="round"/><path d="M44 26 L62 16 L54 35 L44 39 Z" fill="'+s+'" stroke="'+d+'" stroke-width="1.2" stroke-linejoin="round"/>'+
+  '<path d="M15 26 L6 20 L11 31 Z M49 26 L58 20 L53 31 Z" fill="'+d+'" opacity=".55"/><path d="M7 19.5 l2.2 2.6 M57 19.5 l-2.2 2.6" stroke="'+d+'" stroke-width="1"/>';
+ else g+='<path d="M20 30 Q4 31 3 42 Q11 39 20 40 Z" fill="'+s+'" stroke="'+d+'" stroke-width="1.2"/><path d="M44 30 Q60 31 61 42 Q53 39 44 40 Z" fill="'+s+'" stroke="'+d+'" stroke-width="1.2"/><path d="M18 33 Q9 34 7 39.5 M46 33 Q55 34 57 39.5" stroke="'+d+'" stroke-width="1" fill="none" opacity=".7"/>';
+ g+='<path d="M17 28 Q17 13 32 13 Q47 13 47 28 L46 40 Q45 52 32 55 Q19 52 18 40 Z" fill="'+s+'" stroke="'+d+'" stroke-width="1.3"/>';
+ g+='<path d="M47 28 L46 40 Q45 52 32 55 Q40 50.5 42.5 41 Q44.5 33 47 28 Z" fill="'+d+'" opacity=".4"/><path d="M22 16.5 Q26 14.8 29 15.6" stroke="#fff" stroke-width="1.4" fill="none" opacity=".22" stroke-linecap="round"/>'+
+  '<path d="M25 19.5 Q32 17.6 39 19.5 M27.5 22.6 Q32 21.3 36.5 22.6" stroke="'+d+'" stroke-width=".9" fill="none" stroke-linecap="round" opacity=".85"/>'+
+  '<path d="M20.5 38.5 Q23 41.5 26 40.6 M43.5 38.5 Q41 41.5 38 40.6" stroke="'+d+'" stroke-width="1" fill="none" stroke-linecap="round"/><circle cx="22.2" cy="44.2" r="1.15" fill="'+d+'"/><path d="M29.5 53 Q32 54.4 34.5 53" stroke="'+d+'" stroke-width=".9" fill="none"/>';
+ g+=o.brow==='angry'?'<path d="M21 27 L29 30 M43 27 L35 30" stroke="#2a2a1a" stroke-width="2" stroke-linecap="round"/>':o.brow==='bushy'?'<path d="M19 27 Q24 23 30 28 M45 27 Q40 23 34 28" stroke="#e8e4d8" stroke-width="3.2" stroke-linecap="round" fill="none"/>':'<path d="M21 28 Q25 26 29 28.5 M43 28 Q39 26 35 28.5" stroke="#2a2a1a" stroke-width="1.6" stroke-linecap="round" fill="none"/>';
+ if(o.eyes==='narrow')g+='<path d="M22 32 Q25.5 30 29 32 Q25.5 33.5 22 32Z M35 32 Q38.5 30 42 32 Q38.5 33.5 35 32Z" fill="#f3d36b"/><circle cx="26" cy="32" r="1.1" fill="#1a1408"/><circle cx="38.5" cy="32" r="1.1" fill="#1a1408"/>';
+ else if(o.eyes==='wide')g+='<ellipse cx="25.5" cy="32" rx="3.6" ry="3.2" fill="#f3d36b"/><ellipse cx="38.5" cy="32" rx="3.6" ry="3.2" fill="#f3d36b"/><circle cx="26" cy="32.4" r="1.6" fill="#1a1408"/><circle cx="38" cy="32.4" r="1.6" fill="#1a1408"/>';
+ else g+='<ellipse cx="25.5" cy="32" rx="3" ry="2.4" fill="#f3d36b"/><ellipse cx="38.5" cy="32" rx="3" ry="2.4" fill="#f3d36b"/><circle cx="27" cy="32.2" r="1.3" fill="#1a1408"/><circle cx="40" cy="32.2" r="1.3" fill="#1a1408"/>';
+ if(o.eyes!=='narrow')g+='<path d="M21.8 30 Q25.5 28 29.2 30 M34.8 30 Q38.5 28 42.2 30" stroke="#2a2a1a" stroke-width=".9" fill="none" opacity=".55"/>';
+ g+=o.eyes==='narrow'?'<circle cx="26.4" cy="31.6" r=".4" fill="#fff"/><circle cx="38.9" cy="31.6" r=".4" fill="#fff"/>':o.eyes==='wide'?'<circle cx="26.6" cy="31.7" r=".6" fill="#fff"/><circle cx="38.6" cy="31.7" r=".6" fill="#fff"/>':'<circle cx="27.5" cy="31.6" r=".5" fill="#fff"/><circle cx="40.5" cy="31.6" r=".5" fill="#fff"/>';
+ g+='<path d="M32 31 Q36 38 35 43 Q33 44.5 30.5 42.5" fill="'+d+'" stroke="'+d+'" stroke-width="1" stroke-linejoin="round"/><path d="M32.6 33 Q34.3 37 34 40" stroke="#fff" stroke-width=".8" fill="none" opacity=".25" stroke-linecap="round"/><ellipse cx="32.6" cy="42.4" rx="1" ry=".6" fill="#2a2a1a" opacity=".55"/>';
+ g+=o.mouth==='grin'?'<path d="M24 46 Q32 52 40 46" stroke="#2a2a1a" stroke-width="1.6" fill="#3a1f14"/><path d="M27 47.5 l1.4 2.4 l1.4-2 M35 47.5 l1.2 2.2 l1.2-2" fill="'+(o.gold?'#E2B54C':'#f4efe0')+'"/>'
+  :o.mouth==='frown'?'<path d="M26 49 Q32 45.5 38 49" stroke="#2a2a1a" stroke-width="1.7" fill="none" stroke-linecap="round"/>'
+  :o.mouth==='smirk'?'<path d="M27 47.5 Q33 49.5 38 45.5" stroke="#2a2a1a" stroke-width="1.7" fill="none" stroke-linecap="round"/><path d="M36.5 46.6 l.9 2.2 l1-1.8" fill="#f4efe0"/>'
+  :'<path d="M26.5 47.5 L37.5 47.5" stroke="#2a2a1a" stroke-width="1.7" stroke-linecap="round"/><path d="M29 47.5 l1 2 l1-2" fill="#f4efe0"/>';
+ return g;}
+var GOB_ACC={
+ specs:'<circle cx="25.5" cy="32" r="5" fill="none" stroke="#c9a54a" stroke-width="1.6"/><circle cx="38.5" cy="32" r="5" fill="none" stroke="#c9a54a" stroke-width="1.6"/><path d="M30.5 32 h3 M20.5 31 L17 29.5 M43.5 31 L47 29.5" stroke="#c9a54a" stroke-width="1.4"/>',
+ tophat:'<rect x="22" y="1" width="20" height="14" rx="1.5" fill="#1b1b1f"/><rect x="22" y="10.5" width="20" height="3" fill="#7a1f2a"/><ellipse cx="32" cy="15.5" rx="15" ry="2.8" fill="#26262c"/>',
+ monocle:'<circle cx="38.5" cy="32" r="5.2" fill="rgba(220,235,255,.18)" stroke="#E2B54C" stroke-width="1.8"/><path d="M43 35 Q47 44 44 54" stroke="#E2B54C" stroke-width="1" fill="none" stroke-dasharray="1.5 1.5"/>',
+ quill:'<path d="M45 24 Q56 8 61 3 Q56 14 48 26 Z" fill="#f0ead6" stroke="#b9ad8c" stroke-width=".8"/><path d="M46.5 25 L59 5" stroke="#b9ad8c" stroke-width=".8"/>',
+ earring:'<circle cx="56" cy="37" r="2.6" fill="none" stroke="#E2B54C" stroke-width="1.6"/>',
+ scar:'<path d="M38 22 L43 36" stroke="#4a5a32" stroke-width="1.6" stroke-linecap="round"/><path d="M39.5 25 l2.5-1 M41 29 l2.5-1 M42 33 l2.4-.9" stroke="#4a5a32" stroke-width="1.1"/>',
+ beard:'<path d="M20 42 Q22 58 32 62 Q42 58 44 42 Q38 50 32 50 Q26 50 20 42Z" fill="#e8e4d8"/><path d="M27 47 Q32 50 37 47" stroke="#cfc8b6" stroke-width="1.4" fill="none"/>',
+ visor:'<path d="M15 22 Q32 10 49 22 L49 24 Q32 18 15 24Z" fill="#2f7a4c"/><path d="M14 23 Q32 30 50 23 Q46 28 32 28 Q18 28 14 23Z" fill="rgba(70,170,110,.65)"/>',
+ goggles:'<rect x="18" y="27.5" width="28" height="3" fill="#5b3a1e"/><circle cx="25.5" cy="30" r="5.4" fill="#8fb7c9" stroke="#8a6a3a" stroke-width="2.2"/><circle cx="38.5" cy="30" r="5.4" fill="#8fb7c9" stroke="#8a6a3a" stroke-width="2.2"/><circle cx="24" cy="28.5" r="1.4" fill="#fff" opacity=".7"/><circle cx="37" cy="28.5" r="1.4" fill="#fff" opacity=".7"/>',
+ crown:'<path d="M21 17 L23 7 L27.5 12.5 L32 4 L36.5 12.5 L41 7 L43 17 Z" fill="#E2B54C" stroke="#a87a1e" stroke-width="1"/><circle cx="32" cy="9.5" r="1.6" fill="#b3263b"/>',
+ bowtie:'<path d="M24 56 L31 59 L24 62 Z M40 56 L33 59 L40 62 Z" fill="#7a1f2a"/><circle cx="32" cy="59" r="2" fill="#5a1520"/>',
+ helmet:'<path d="M16 24 Q16 9 32 9 Q48 9 48 24 Z" fill="#8c8f96" stroke="#5c5f66" stroke-width="1.2"/><rect x="29.5" y="9" width="5" height="15" fill="#a9acb3"/><path d="M15 24 H49" stroke="#5c5f66" stroke-width="2.2"/>',
+ hardhat:'<path d="M16 23 Q16 8 32 8 Q48 8 48 23 Z" fill="#d9a53a" stroke="#9c7424" stroke-width="1.2"/><path d="M13 23 H51" stroke="#9c7424" stroke-width="2.6" stroke-linecap="round"/><rect x="27.5" y="11" width="9" height="7" rx="2" fill="#5a4a2a"/><circle cx="32" cy="14.5" r="2.6" fill="#fff6c8"/>',
+ loupe:'<path d="M35.5 28.5 L43 26 L44.5 35 L37 36 Z" fill="#2b2b30" stroke="#8a8a92" stroke-width="1"/><ellipse cx="44" cy="30.5" rx="1.8" ry="4.6" fill="#9fc6dc" stroke="#8a8a92" stroke-width="1"/>',
+ cap:'<path d="M18 22 Q19 11 32 11 Q45 11 46 22 Z" fill="#3a4a7a"/><path d="M30 21 Q40 20 52 24 Q42 25 30 23 Z" fill="#2a3660"/><circle cx="32" cy="11" r="1.6" fill="#E2B54C"/>',
+ keys:'<circle cx="57" cy="38" r="3.4" fill="none" stroke="#c9a54a" stroke-width="1.5"/><path d="M57 41.4 v8 h2.4 M57 46 h2" stroke="#c9a54a" stroke-width="1.5" fill="none"/><path d="M54 40 l-3 7 h2 M51.6 44.6 h1.6" stroke="#b08a3a" stroke-width="1.4" fill="none"/>',
+ scarf:'<path d="M20 50 Q32 58 44 50 L46 55 Q32 64 18 55 Z" fill="#a23a2a"/><path d="M40 55 L44 64 L48 62 L44 54 Z" fill="#8a2f22"/><path d="M22 27 L29 29.5 M42 27 L35 29.5" stroke="#3a2a1a" stroke-width="2" stroke-linecap="round" stroke-dasharray="1.6 1.2"/>',
+ hood:'<path d="M12 46 Q10 14 32 4 Q54 14 52 46 Q50 30 44 22 Q32 14 20 22 Q14 30 12 46 Z" fill="#4a4f5a" stroke="#2e3239" stroke-width="1.2"/><path d="M32 4 Q36 2 40 6 Q35 5 32 7 Z" fill="#4a4f5a"/>',
+ patch:'<path d="M17 25 L47 35" stroke="#1b1b1b" stroke-width="1.6"/><ellipse cx="38.5" cy="32" rx="4.6" ry="4" fill="#1b1b1b"/>',
+ tooth:''};
+var GOBS=[
+ {n:'The Clerk',skin:0,eyes:'look',mouth:'flat',acc:['specs']},
+ {n:'The Banker',skin:2,eyes:'narrow',mouth:'smirk',acc:['tophat']},
+ {n:'The Counter',skin:3,eyes:'look',brow:'angry',mouth:'frown',acc:['monocle']},
+ {n:'The Scribe',skin:1,ear:1,eyes:'wide',mouth:'flat',acc:['quill']},
+ {n:'The Guard',skin:4,eyes:'narrow',brow:'angry',mouth:'frown',acc:['scar','earring']},
+ {n:'The Elder',skin:5,ear:1,eyes:'narrow',brow:'bushy',mouth:'flat',acc:['beard']},
+ {n:'The Teller',skin:0,eyes:'look',mouth:'smirk',acc:['visor']},
+ {n:'The Cart Driver',skin:2,ear:1,eyes:'look',mouth:'grin',acc:['goggles']},
+ {n:'The Chief',skin:3,eyes:'narrow',mouth:'smirk',acc:['crown']},
+ {n:'The Greeter',skin:1,eyes:'wide',mouth:'grin',acc:['bowtie']},
+ {n:'The Vault Keeper',skin:4,ear:1,eyes:'look',brow:'angry',mouth:'flat',acc:['helmet']},
+ {n:'The Apprentice',skin:5,eyes:'wide',mouth:'grin',acc:[]},
+ {n:'The Miner',skin:3,ear:1,eyes:'look',mouth:'grin',acc:['hardhat']},
+ {n:'The Jeweller',skin:2,eyes:'narrow',mouth:'flat',acc:['loupe']},
+ {n:'The Courier',skin:0,ear:1,eyes:'wide',mouth:'smirk',acc:['cap']},
+ {n:'The Locksmith',skin:4,eyes:'look',mouth:'smirk',acc:['keys']},
+ {n:'The Dragon Tamer',skin:1,ear:1,eyes:'wide',mouth:'grin',acc:['scarf']},
+ {n:'The Gold Tooth',skin:5,eyes:'narrow',mouth:'grin',gold:1,acc:['earring']},
+ {n:'The Archivist',skin:3,eyes:'narrow',mouth:'flat',acc:['hood','specs']},
+ {n:'The Old Hand',skin:0,ear:1,eyes:'look',brow:'angry',mouth:'frown',acc:['patch']}];
+function gobSvg(g){return '<svg viewBox="0 0 64 64" aria-hidden="true">'+(g.acc.indexOf('hood')>=0?GOB_ACC.hood:'')+gobFace(g)+g.acc.filter(function(a){return a!=='hood';}).map(function(a){return GOB_ACC[a];}).join('')+'</svg>';}
+var GA_LOOK={happy:{eyes:'wide',mouth:'grin',brow:''},bored:{mouth:'flat',eyes:'look',brow:''},annoyed:{eyes:'narrow',mouth:'frown',brow:'angry'},busy:{eyes:'look'},sleepy:{mouth:'flat',eyes:'look'},shocked:{eyes:'wide',mouth:'frown',brow:''},
+ tea:{eyes:'look',mouth:'smirk',brow:''},humming:{eyes:'look',mouth:'smirk',brow:''},dreaming:{eyes:'wide',mouth:'smirk',brow:''},proud:{eyes:'narrow',mouth:'grin',brow:''},curious:{eyes:'wide',mouth:'flat',brow:''},hungry:{eyes:'wide',mouth:'grin',brow:''}};
+var GA_STM='<path class="stm" d="M45 50 q-2 -3 0 -5 q2 -2 0 -5 M50 50 q-2 -3 0 -5 q2 -2 0 -5" stroke="#fff" stroke-width="1" fill="none" opacity=".6"/>';
+var GA_PROP={busy:'<path d="M14 58 L32 55.5 L50 58 L50 63.5 L14 63.5 Z" fill="#EADBB8" stroke="#8a744a" stroke-width=".7"/><path d="M35 59 h11 M35 61.3 h9" stroke="#6b5a3a" stroke-width=".9"/><g class="pen"><path d="M41 60 L49 44 Q52 42 51 47 L43 60 Z" fill="#f0ead6" stroke="#b9ad8c" stroke-width=".7"/></g>',
+ tea:'<g class="cup"><path d="M41 52 h13 v6 q0 5 -6.5 5 q-6.5 0 -6.5 -5z" fill="#EADBB8" stroke="#8a744a" stroke-width=".8"/><path d="M54 54 q4 0 4 3 q0 3 -4.6 3" fill="none" stroke="#EADBB8" stroke-width="1.4"/>'+GA_STM+'</g>',
+ hungry:'<g class="cup"><path d="M40 57 h18 q-1 7 -9 7 q-8 0 -9 -7z" fill="#B87333" stroke="#6b3f16" stroke-width=".8"/><path d="M41 57 q8 -7 16 0z" fill="#F6C12F"/>'+GA_STM+'</g>',
+ humming:'<g fill="#C99A38" font-size="11"><text class="z" x="49" y="12">♪</text><text class="z z2" x="7" y="12">♫</text></g>',sleepy:'<g fill="#C99A38" font-family="Georgia,serif" font-weight="700"><text class="z" x="47" y="16" font-size="8">z</text><text class="z z2" x="53" y="9" font-size="6">z</text></g>',
+ dreaming:'<g class="dream"><circle cx="47" cy="14" r="1.5" fill="#dfe9e4" stroke="#8a9a92" stroke-width=".4"/><circle cx="50" cy="10" r="2.2" fill="#dfe9e4" stroke="#8a9a92" stroke-width=".4"/><ellipse cx="54" cy="2" rx="9" ry="6.5" fill="#dfe9e4" stroke="#8a9a92" stroke-width=".4"/><circle cx="54" cy="2" r="3.8" fill="#E2B54C" stroke="#8a6a1e"/></g>',
+ proud:'<g class="star"><path d="M22 57 l1.6 3.2 3.6 .5 -2.6 2.5 .6 3.6 -3.2 -1.7 -3.2 1.7 .6 -3.6 -2.6 -2.5 3.6 -.5z" fill="#FBE3A0" stroke="#9C7424" stroke-width=".6"/></g>',curious:'<text class="q" x="52" y="13" font-family="Georgia,serif" font-weight="700" font-size="14" fill="#C99A38">?</text>',happy:'<g class="coin"><circle cx="54" cy="54" r="4" fill="#E2B54C" stroke="#8a6a1e"/></g>'};
+function gobAlive(d,mood){var g={skin:d.skin||0,ear:d.ear||0,eyes:d.eyes||'look',brow:d.brow||'',mouth:d.mouth||'flat',gold:d.gold||0,acc:(d.acc||[]).slice()},f=gobFace(Object.assign({},g,GA_LOOK[mood]||{})),s=GOB_SK[g.skin][0],k=GOB_SK[g.skin][1];
+ var i=f.indexOf('<path d="M17 28'),j=f.indexOf(g.ear?'<path d="M20 30 Q4':'<path d="M20 26 L2');if(i<0||j<0)return gobSvg(g);   /* the drawing changed: still, as before */
+ var p=function(x,w){return '<path d="'+x+'" fill="'+s+'" stroke="'+k+'" stroke-width="1.2" stroke-linejoin="round"/>'+w;},line=function(x){return '<path d="'+x+'" stroke="'+k+'" fill="none" opacity=".7"/>';},dark=function(x){return '<path d="'+x+'" fill="'+k+'" opacity=".55"/>';};
+ var ear=g.ear?[p('M20 30 Q4 31 3 42 Q11 39 20 40 Z',line('M18 33 Q9 34 7 39.5')),p('M44 30 Q60 31 61 42 Q53 39 44 40 Z',line('M46 33 Q55 34 57 39.5'))]:[p('M20 26 L2 16 L10 35 L20 39 Z',dark('M15 26 L6 20 L11 31 Z')),p('M44 26 L62 16 L54 35 L44 39 Z',dark('M49 26 L58 20 L53 31 Z'))];
+ var body=['scarf','bowtie','keys'],A=function(b){return g.acc.filter(function(a){return a!=='hood'&&(body.indexOf(a)>=0)===b;}).map(function(a){return GOB_ACC[a]||'';}).join('');};
+ var head=f.slice(i).replace(/<circle [^>]*fill="#1a1408"\/>/g,function(c){return c.replace('<circle','<circle class="pup"');}),lid=function(x){return '<ellipse cx="'+x+'" cy="32" rx="4" ry="3.5" fill="'+s+'" stroke="'+k+'" stroke-width=".7"/>';};
+ var drum=mood==='bored'?'<g class="drum"><path d="M12 62 q1 -5 3 -5 M16 62 q1 -5 3 -5 M20 62 q1 -5 3 -5" stroke="'+s+'" stroke-width="2.6" stroke-linecap="round" fill="none"/></g>':'';
+ return '<svg class="ga m-'+mood+'" viewBox="0 -4 64 68" aria-hidden="true">'+f.slice(0,j)+A(true)+'<g class="hd"><g class="eL">'+ear[0]+'</g><g class="eR">'+ear[1]+'</g>'+head+'<g class="lids">'+lid(25.5)+lid(38.5)+'</g>'+A(false)+'</g>'+(GA_PROP[mood]||'')+drum+'</svg>';}
+var GOB_MOODS={cheerful:{p:'Bright, bouncy and always pleased to see you.',lk:'good news',dk:'gloomy days',hi:['Hello! Lovely to see you!','You’re back! Wonderful!','Welcome! Today looks like a good day.'],done:['All tagged! Hooray!','Nothing left! You’re a star.','All done. Shall we celebrate?'],close:['Card closed! Splendid!','Statement matched! What a day.']},grumpy:{p:'Grumbles about everything. Misses nothing.',lk:'peace and quiet',dk:'surprises',hi:['Oh. It’s you.','Hmph. Back again.','Fine. Come in.'],done:['All tagged. Don’t expect a medal.','Nothing left. Finally.','Done. Now leave me be.'],close:['Card closed. About time.','Statement matched. Could’ve been worse.']},fussy:{p:'Neat, exact and a little anxious. Checks everything twice.',lk:'straight lines',dk:'loose ends',hi:['Ah, there you are. I’ve tidied up.','Hello. Everything’s in order. I think. Let me check.','Welcome back. I straightened the ledger.'],done:['All tagged. I checked twice.','Nothing left. Neat and tidy.','All in order. Exactly as it should be.'],close:['Card closed. Every line in its place.','Statement matched. Precisely.']},dramatic:{p:'Treats every spend like a great adventure.',lk:'a grand finish',dk:'dull Tuesdays',hi:['At last! The hero returns!','You’re here! The vault trembles with joy!','Behold: our hero, back at the vault!'],done:['Victory! Every spend tagged!','The ledger is conquered!','Not one left standing! Glorious!'],close:['The card is closed! Sing of it for ages!','Statement matched! A legend is born!']},sleepy:{p:'Slow, calm and often napping on the counter.',lk:'long naps',dk:'loud alarms',hi:['Mm? Oh, hello. *yawn*','Back already? I was resting my eyes.','Hello. The vault is quiet. Very… quiet…'],done:['All tagged. Time for a nap.','Nothing left. Wake me if you need me.','Done. Zzz.'],close:['Card closed. Now, about that nap…','Statement matched. Back to sleep.']}};
+var GOB_SYL=[['Bodge','Grim','Snag','Fizz','Knuckle','Rag','Penny','Mottle','Gor','Wart','Grub','Krag','Skrim','Nim','Dreg','Glob'],['kin','nob','tooth','wick','brass','wort','whit','grub','batch','snout','gristle','nock']],
+ GOB_SUR=[['Knot','Coin','Ledger','Tally','Rust','Iron','Copper','Grit','Quill'],['whistle','purse','bottom','beard','fist','nose','toes','bucket']],
+ GOB_TTL=[['Keeper','Guardian','Counter','Minder','Polisher','Archivist','Warden'],['Small Change','Forgotten Receipts','the Second Ledger','Stray Sickles','Bent Coins','the Lower Vault','Unpaid Bills','Lost Knuts','the Brass Scales']],
+ GOB_MOT=['I count every Knut twice. Then once more, for luck.','A ledger that balances is a ledger that sleeps.','No spend escapes me. Not even the Butterbeer.','Gold is patient. So am I. Mostly.','Tag it today, thank me tomorrow.','Every Knut has a story. I write it down.','The vault is quiet. I like it that way.','Receipts first, biscuits later.'];
+function gpick(a){return a[Math.floor(Math.random()*a.length)];}
+/* Surprise me: a goblin made from the parts, wearing a pair of things no friend's goblin wears */
+function gobSurprise(){var acc=['specs','tophat','monocle','quill','earring','scar','beard','visor','goggles','crown','bowtie','helmet','hardhat','loupe','cap','keys','scarf','patch'],a=gpick(acc),b=gpick(acc.filter(function(x){return x!==a;}));
+ return {look:'own',mood:gpick(Object.keys(GOB_MOODS)),name:gpick(GOB_SYL[0])+gpick(GOB_SYL[1])+' '+gpick(GOB_SUR[0])+gpick(GOB_SUR[1]),title:gpick(GOB_TTL[0])+' of '+gpick(GOB_TTL[1]),motto:gpick(GOB_MOT),
+  parts:{skin:Math.floor(Math.random()*6),ear:Math.random()<.5?1:0,eyes:gpick(['look','wide','narrow']),brow:gpick(['','angry','bushy']),mouth:gpick(['smirk','grin','frown','flat']),gold:Math.random()<.2?1:0,acc:[a,b]}};}
+
+</script>
+<script>
+{
+const G={"Bodgekin":{"t":"Keeper of Small Change","m":"I count every Knut twice. Then once more, for luck.","p":"Careful, thrifty and a little superstitious. Counts in threes.","poke":["Careful! You nearly woke the lucky one.","Twice more, please. One poke is terribly unlucky.","That tickles. It cost you nothing. This time."],"moods":["tea","proud","happy"],"d":{"skin":4,"eyes":"look","mouth":"smirk","acc":["keys","monocle"]}},"Grimnob":{"t":"Guardian of Receipts","m":"No receipt goes missing on my watch. Not one.","p":"Gruff, suspicious and fiercely loyal. Trusts paper, not people.","poke":["Hands off. I bite. Snagtooth taught me.","That is on the list now.","Poke me again and I search your pockets."],"moods":["annoyed","shocked","happy"],"d":{"skin":2,"ear":1,"eyes":"narrow","brow":"angry","mouth":"frown","acc":["helmet","scar"]}},"Fizzwick":{"t":"Counter of Coins","m":"Every coin has a home. I know all the addresses.","p":"Quick, chatty and delighted by numbers. Never stops counting.","poke":["One poke! Do it again! Two! I love this!","Ha! That’s my third-favourite tickle!","Boop received! Boop recorded!"],"moods":["happy","busy","shocked"],"d":{"skin":1,"eyes":"wide","mouth":"grin","acc":["cap","bowtie"]}},"Snagtooth":{"t":"Biter of Suspicious Coins","m":"If it bends, it’s not gold. I check with my teeth.","p":"Blunt, sharp-eyed and hard to fool. Tests everything with his teeth.","poke":["Mind the teeth. They mind you.","Poke me again and I’ll bite the finger. To check.","You’re real. Good to know."],"moods":["curious","annoyed","proud"],"d":{"skin":5,"eyes":"narrow","mouth":"grin","gold":1,"acc":["tophat","earring"]}},"Ragglewort":{"t":"Archivist of Statements","m":"Every statement filed. Every line read. Twice.","p":"Old, slow and patient. Remembers every statement since the first.","poke":["Mm? Is it spring?","Gently. I am a first edition.","I felt that. Or it was yesterday’s."],"moods":["busy","sleepy","happy","shocked"],"d":{"skin":3,"ear":1,"eyes":"look","brow":"bushy","mouth":"flat","acc":["beard","specs"]}},"Pennywhit":{"t":"Polisher of Galleons","m":"A shiny Sickle is a happy Sickle.","p":"Cheerful, tidy and proud of a good shine. Hums while working.","poke":["Eek! Fingerprints!","Hee! Now I have to polish my nose.","Was I shiny? Is that why?"],"moods":["humming","happy","shocked"],"d":{"skin":0,"eyes":"wide","mouth":"smirk","acc":["loupe","scarf"]}},"Knucklebrass":{"t":"Minder of the Mine Carts","m":"Mind the gap. And the dragon.","p":"Loud, cheerful and much too fast. Drives the carts like a race.","poke":["Ding ding! Next stop, my nose!","Oi! No poking the driver!","Again! Faster!"],"moods":["happy","shocked","hungry"],"d":{"skin":4,"ear":1,"eyes":"look","mouth":"grin","acc":["hardhat","goggles"]}},"Mottlegrub":{"t":"Tagger of Strays","m":"An untagged spend is a lost lamb. I find them all.","p":"Gentle, nosy and kind. Can’t rest while a spend is untagged.","poke":["Oh! Are you lost, little finger?","Hello, you. Come in, it’s cold.","You could just say you wanted a cuddle."],"moods":["curious","happy","shocked"],"d":{"skin":2,"eyes":"narrow","mouth":"smirk","acc":["visor","quill"]}},"Gorbatch":{"t":"Lord of the Ledger","m":"Debits on the left. Credits on the right. Silence in between.","p":"Stern, silent and terrifyingly accurate. Has never smiled at a rounding difference.","poke":["You have touched the crown. The crown noticed.","Guards. No? Very well. Once.","Unhand the monarchy."],"moods":["proud","annoyed","shocked"],"d":{"skin":1,"ear":1,"eyes":"narrow","brow":"angry","mouth":"flat","acc":["crown","patch"]}}},pic=n=>'landing/'+n+'.webp',$=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+// a poke: he jumps, changes mood and answers back, then settles
+const art=(n,m)=>gobAlive(G[n].d,m);const put=(el,n,m)=>{el.dataset.n=n;el.dataset.m=m;el.innerHTML=art(n,m)};
+const poke=(el,say)=>{const n=el.dataset.n,m=el.dataset.m,all=G[n].moods.filter(x=>x!==m),q=pick(G[n].poke),was=say&&say.textContent;if(el.t)return;el.innerHTML=art(n,pick(all));el.classList.add('poked');if(say)say.textContent=q;
+  el.t=setTimeout(()=>{el.t=0;el.classList.remove('poked');if(el.dataset.n!==n)return;el.innerHTML=art(n,el.dataset.m);if(say&&say.textContent===q)say.textContent=was},2600)};
+// hero: an SMS or the owl's email in, a line in the ledger
+const S=[['Demo Chai Stall','Food & Dining','₹349','Tea. Again. I have stopped being surprised.'],['Demo Electronics','Online shopping','₹5,600','Five thousand six hundred? Let me clean my spectacles.',1],['Metro card','Travel','₹200','Sensible. We may get along.'],['Demo Sushi Bar','Food & Dining','₹1,240','You paid for it to be raw?',1],['Demo Pharmacy','Medical','₹420','Get well. Keep the bill.']];
+const PK=['Unhand me. I am holding ink.','That is my good ear.','Pokes are not deductible.','I have a very small trapdoor for people like you.','Do that to the dragon. Go on.'];
+const row=(s,c)=>`<div class="${c||''}"><span>${s[0]}<em>${s[1]}</em></span><b>${s[2]}</b></div>`,sms=s=>`<b>${s[4]?'Email':'SMS'} from your bank</b>${s[2].replace('₹','Rs ')} spent at ${s[0]}`;
+let k=0,led=[S[4],S[3],S[2]];const draw=n=>$('book').innerHTML=led.slice(0,3).map((s,i)=>row(s,n&&!i?'new':'')).join('');
+$('hb').textContent='Next, please. One at a time.';$('sms').innerHTML=sms(S[0]);draw();const V0=$('hero'),flag=(c,ms)=>{V0.classList.remove(c);void V0.offsetWidth;V0.classList.add(c);setTimeout(()=>V0.classList.remove(c),ms)};let pt=0;V0.onclick=()=>{flag('poked',1100);$('hb').textContent=pick(PK);pt=Date.now()};
+const tick=()=>{if(document.hidden||$('top').hidden||scrollY>900)return;const e=$('sms'),s=S[k%5];e.className='sms fly'+(s[4]?' em':'');setTimeout(()=>{led.unshift(s);led.length=4;draw(1);flag('done',1800);if(Date.now()-pt>2500)$('hb').textContent=s[3];k++;if(S[k%5][4])flag('owlup',1100);e.innerHTML=sms(S[k%5]);e.className='sms drop'+(S[k%5][4]?' em':'')},1000)};
+if(!calm)setInterval(tick,4200);else{led.unshift(S[0]);draw(1)}
+addEventListener('pointermove',e=>{if(calm||scrollY>900)return;const q=$('hero').getBoundingClientRect(),c=(v,m)=>Math.max(-m,Math.min(m,v));$('hero').style.setProperty('--ex',c((e.clientX-q.left-q.width/2)/200,1.5)+'px');$('hero').style.setProperty('--ey',c((e.clientY-q.top-q.height*.55)/200,1.2)+'px')},{passive:true});
+// how it works
+const H=[['A spend adds itself','Your bank\'s SMS or email becomes an entry. If both come, it counts once.','wide-home','phone-home','Knucklebrass','happy','Straight from your bank to the vault! Didn\'t even brake!'],['One tap files it','The goblin suggests a category. Tap it, and next time he remembers.','wide-home','phone-tag','Mottlegrub','curious','An untagged spend is a lost lamb. I find them all.'],['Card bills, checked','What\'s due, when, and whether the statement matches your spends.','wide-cards','phone-cards','Snagtooth','proud','No sneaky charges. I checked with my teeth.'],['Friends pay you back','Split a bill, see who owes you, and remind them on WhatsApp.','wide-home','phone-friends','Bodgekin','tea','I count every Knut twice. Then once more, for luck.'],['Cash counts too','Log notes and coins, keep reserves, and count the wallet when it feels light.','wide-cash','phone-cash','Pennywhit','humming','Shiny ones at the front, please.'],['See where it went','Each month by category, next to the month before.','wide-insights','phone-insights','Fizzwick','happy','So many numbers! I love them all!'],['Close the month','Five steps: every card statement and bank account ticked off, then one report you can download.','wide-month','phone-month','Gorbatch','proud','Debits on the left. Credits on the right. Silence in between.']];
+$('tabs').innerHTML=H.map((h,i)=>`<button role="tab" id="t${i}"><b>${h[0]}</b><span>${h[1]}</span></button>`).join('');
+const big=matchMedia('(min-width:721px)');big.onchange=()=>paint();let cur=0,st='gringotts',th='dark';const paint=()=>{const h=H[cur],q='-'+st+'-'+th;if(big.matches)$('li').src=pic(h[2]+q);$('pi').src=pic(h[3]+q);[['lk',st],['ld',th]].forEach(([i,v])=>$(i).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===v)));$('sn').hidden=calm||st!=='gringotts'||caught};let caught=0;
+$('lk').onclick=e=>{if(e.target.dataset.s){st=e.target.dataset.s;paint()}};
+$('ld').onclick=e=>{const v=e.target.dataset.s;if(!v||v===th)return;th=v;paint();if(calm||st!=='gringotts')return;const w=document.createElement('div');w.className='cast';w.textContent=v==='light'?'Lumos':'Nox';$('stage').append(w);setTimeout(()=>w.remove(),1300)};
+$('sn').onclick=()=>{caught=1;$('sn').hidden=true;$('hq').textContent='You caught it! In the app it hands you the thought of the day.';setTimeout(()=>{caught=0;paint()},15000)};
+const how=i=>{const h=H[i];H.forEach((_,j)=>$('t'+j).setAttribute('aria-selected',j===i));cur=i;paint();$('li').alt='Gringotts on a laptop: '+h[0];$('pi').alt='Gringotts on a phone: '+h[0];put($('hg'),h[4],h[5]);$('hq').textContent=h[6]};
+H.forEach((_,i)=>$('t'+i).onclick=()=>how(i));$('tabs').onkeydown=e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();const i=(H.findIndex((_,j)=>$('t'+j)===document.activeElement)+d+H.length)%H.length;how(i);$('t'+i).focus()};how(0);$('hg').onclick=()=>poke($('hg'),$('hq'));
+// recordings of the app: a still until tapped, one at a time, stopped when scrolled away
+const R=[['door','The door','The wheel turns while your vault loads. On a slow day, watch the clerk work.'],['room','Festival nights','New Year fireworks, Diwali lamps, Holi colours, and a party for your birthday.'],['lumos','Lumos and Nox','A wand switches between light and dark.'],['patronus','Your Patronus','Runs across when a card is paid in full. Fourteen creatures to choose from.'],['cart','The cart ride','Each card bill rolls down the track until it\'s closed.']];
+$('reel').innerHTML=R.map(x=>`<figure><button class="f" data-c="${x[0]}" aria-pressed="false" aria-label="Play: ${x[1]}"><img src="${pic(x[0]+'-still')}" loading="lazy" alt=""></button><figcaption><b>${x[1]}</b>${x[2]}</figcaption></figure>`).join('');
+let on=null;const play=b=>{if(on){on.firstChild.src=pic(on.dataset.c+'-still');on.setAttribute('aria-pressed',false)}on=b===on?null:b;if(on){on.firstChild.src=pic(on.dataset.c);on.setAttribute('aria-pressed',true)}};
+$('reel').onclick=e=>{const b=e.target.closest('.f');if(b)play(b)};new IntersectionObserver(x=>{if(on&&!x[0].isIntersecting)play(on)}).observe($('reel'));
+// the staff
+const N=Object.keys(G),mark=n=>[...N,'Own'].forEach(x=>$('s'+x).setAttribute('aria-pressed',x===n)),bio=(n,l)=>$('bio').innerHTML=`<b>${n}, ${G[n].t}</b><span>${G[n].p}</span><span class="bub" style="align-self:flex-start;margin-top:8px">${l}</span>`;
+$('shelf').innerHTML=N.map(n=>`<button class="gob" id="s${n}" aria-label="${n}, ${G[n].t}"></button>`).join('')+'<button class="gob own" id="sOwn" aria-label="Surprise me: make a new goblin"></button>';$('names').innerHTML=N.map(n=>`<span>${n}</span>`).join('')+'<span>Surprise me</span>';
+N.forEach(n=>{const e=$('s'+n);put(e,n,G[n].moods[0]);e.onclick=()=>{mark(n);bio(n,pick(G[n].poke));poke(e)}});
+// Surprise me: the app's own goblin maker
+const fresh=()=>{const g=gobSurprise(),m=GOB_MOODS[g.mood];G.own={t:g.title,p:m.p,d:g.parts,moods:['happy','shocked','curious','busy'],poke:m.hi,m:g.motto};put($('sOwn'),'own','curious');return g};let own=fresh();
+$('sOwn').onclick=()=>{const e=$('sOwn');if(e.t)return;mark('Own');e.classList.add('mix');e.t=setTimeout(()=>{own=fresh();$('bio').innerHTML=`<b>${own.name}, ${own.title}</b><span>${G.own.p} Just made. Tap again for another.</span><span class="bub" style="align-self:flex-start;margin-top:8px">${own.motto}</span>`},calm?0:900);setTimeout(()=>{e.classList.remove('mix');e.t=0},calm?0:1800)};mark('Knucklebrass');bio('Knucklebrass',G.Knucklebrass.m);
+put($('grim'),'Grimnob','annoyed');$('grim').onclick=()=>poke($('grim'));
+
+// asking for a vault (#148, part 2): sent to the gate app, which emails the person who runs Gringotts
+const GATE='https://script.google.com/macros/s/AKfycby152px8w6FOVjGFpwF0oQNufk5jS4dk27_IY72P8Fg1EGwt7w9dywpvchBQuhXgNt3Zg/exec';   // written by tools/gate-url.js, with setup/Setup.gs
+put($('askg'),'Grimnob','annoyed');put($('sentg'),'Ragglewort','sleepy');['askg','sentg'].forEach(i=>$(i).onclick=()=>poke($(i),$(i).previousElementSibling));
+$('askf').onsubmit=async e=>{e.preventDefault();const b=$('send'),err=$('askE');b.disabled=true;b.textContent='Sending…';err.textContent='';let r={};
+  try{r=await(await fetch(GATE,{method:'POST',body:JSON.stringify({op:'ask',name:$('nm').value,email:$('em').value,website:$('website').value})})).json()}catch(x){}
+  b.disabled=false;b.textContent='Send my request';
+  if(!r.ok){err.textContent=r.reason==='fields'?'Check your name and the Gmail address.':r.reason==='busy'?'Too many requests today. Try again tomorrow.':'That didn’t go through. Check your internet and send it again.';return}
+  $('sentE').textContent=$('em').value.trim();$('askf').reset();location.hash='sent'};
+// two screens: the page, and asking. #sent shows only right after sending
+const see=()=>{const h=location.hash,v=h==='#ask'?'ask':h==='#sent'&&$('sentE').textContent?'sent':'top';[['top','top'],['v-ask','ask'],['v-sent','sent']].forEach(([i,n])=>$(i).hidden=n!==v);if(v==='ask'){scrollTo(0,0);$('nm').focus({preventScroll:true})}else if(v==='sent'){scrollTo(0,0);$('sentH').focus()}else{const t=h&&h!=='#top'&&h!=='#sent'&&$(h.slice(1));t?t.scrollIntoView():0}};
+addEventListener('hashchange',see);see();
+// a browser that already has a vault link goes straight to it
+try{if(localStorage.getItem('expenseAppLink'))document.querySelectorAll('.open').forEach(a=>a.href='./')}catch(e){}
+// goblins rest when out of sight
+const io=new IntersectionObserver(x=>x.forEach(e=>e.target.classList.toggle('off',!e.isIntersecting)));document.querySelectorAll('.gob,.vault').forEach(e=>io.observe(e));
+}
+</script>
+</body>
+</html>

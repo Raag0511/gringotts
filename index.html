@@ -629,6 +629,8 @@
         document.getElementById('wpGo').onclick = function (ev) { ev.preventDefault(); location.replace(withScreen(trust && apple ? trust.ph : link, asked())); };
       }, 8000); });
     }
+  } else if (!installing && !link && !trust && !standalone && !/[?&](change|tab|card|row|c)\b/.test(location.search)) {
+    location.replace('home.html');   // a visitor without a vault: the landing page. The installed app, Change link and email links keep the paste box
   } else if (!installing) {
     document.getElementById('setup').hidden = false;
     var inp = document.getElementById('link');

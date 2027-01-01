@@ -96,7 +96,7 @@
   function show(s) { ['what', 'tab', 'google', 'none'].forEach(function (x) { $('s-' + x).hidden = x !== s; }); scrollTo(0, 0); var h = document.querySelector('#s-' + s + ' h1'); h.focus({ preventScroll: true }); }
   all('[data-go]').forEach(function (b) { b.onclick = function () { show(b.getAttribute('data-go')); }; });
   $('next').onclick = function () { show(own && q.p !== '1' ? 'tab' : 'google'); };
-  $('google').onclick = function () { location.href = HELPER + '?c=' + code; };
+  $('google').onclick = function () { location.href = HELPER + '?code=' + code; };   // never ?c= or ?sid=: Google refuses those names
   $('copy').onclick = function () {
     var hand = function () { $('manual').hidden = false; $('manual').value = link; $('manual').focus(); $('manual').select(); $('said').textContent = 'Copy the link below yourself.'; };
     try { navigator.clipboard.writeText(link).then(function () { $('said').textContent = 'Copied ✓'; }, hand); } catch (e) { hand(); }

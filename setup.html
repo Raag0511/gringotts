@@ -59,8 +59,13 @@
   <div class="stg"><div class="l">Your vault · 1 of 5</div><div class="b" aria-hidden="true"><span class="on"><i><b style="width:20%"></b></i>Your vault</span><span><i></i>About you</span><span><i></i>Your phone</span></div></div>
     <div class="step">
       <h2>Before you start</h2>
-      <p><b>Which Google account?</b> The one where your bank statements, transaction alerts and online-shopping emails arrive. Gringotts reads only that one Gmail; it can't combine several accounts. Use it all the way through.</p>
-      <p class="muted">Signed in to more than one Google account? Open this page in the account that will own your vault, or in a private / Incognito window with just that account.</p>
+      <p id="which"><b>Which Google account?</b> The Gmail your invitation came to. Your vault opens only with it, so use it all the way through.</p>
+      <p data-other hidden>Shopping bills in another Gmail? You can add it later, inside Gringotts.</p>
+      <details><summary>Google shows another Gmail?</summary>
+        <p>Use a private tab. It starts with no account, so you sign in with the right one.</p>
+        <ol class="short"><li>Tap <b>Copy the link</b>.</li><li>Open a private tab. Chrome: ⋮, then <b>New Incognito tab</b>. Safari: the tabs button, then <b>Private</b>.</li><li>Paste the link in the address line and open it.</li><li>Sign in with the Gmail your invitation came to.</li></ol>
+        <button type="button" id="cp" style="display:block;width:100%;min-height:48px;background:none;color:var(--gold);border:1px solid var(--gold);border-radius:12px;padding:12px;margin:12px 0 4px;font:inherit;font-weight:700;cursor:pointer">Copy the link</button><p id="cps" role="status" class="ok"></p>
+      </details>
       <div class="priv">
         <b>🔒 Your privacy</b>
         <p>Only you can see your data. Not the person who shared Gringotts, not anyone else.</p>
@@ -129,7 +134,11 @@
     os = /Android/i.test(ua) ? 'android' : apple ? 'apple' : 'computer';
   Array.prototype.forEach.call(document.querySelectorAll('[class*="os-"]'), function (e) { if (!e.classList.contains('os-' + os)) e.hidden = true; });
   // the ticket stays in this tab (a # part is never sent to a server) and goes to Google's page with the person
-  var T = (location.hash.match(/^#t=([0-9a-f]{64})$/) || [])[1] || '';
+  var T = (location.hash.match(/^#t=([0-9a-f]{64})(?:&|$)/) || [])[1] || '', WHO = '';
+  try { WHO = decodeURIComponent((location.hash.match(/&m=([^&]{3,300})/) || [])[1] || ''); } catch (e) {}
+  if (T && /^[^\s@]+@[^\s@]+$/.test(WHO)) { var wh = document.getElementById('which'); wh.firstChild.textContent = 'Use ' + WHO; wh.firstChild.style.overflowWrap = 'anywhere'; wh.lastChild.textContent = ' Your invitation came to this Gmail, and your vault opens only with it.'; }
+  var ALL = location.origin + location.pathname + '#t=' + T + (WHO ? '&m=' + encodeURIComponent(WHO) : '');
+  document.getElementById('cp').onclick = function () { var say = function (t) { document.getElementById('cps').textContent = t; }; try { navigator.clipboard.writeText(ALL).then(function () { say('Copied ✓ Now open a private tab.'); }, function () { say('Couldn’t copy. Press and hold the button in the email instead, and copy its link.'); }); } catch (e) { say('Couldn’t copy. Press and hold the button in the email instead, and copy its link.'); } };
   try { if (T) sessionStorage.setItem('ticket', T); else T = sessionStorage.getItem('ticket') || ''; } catch (e) {}
   document.getElementById('have').href = COPY;
   if (!T) { document.getElementById('p0').hidden = false; document.getElementById('p1').hidden = true; }

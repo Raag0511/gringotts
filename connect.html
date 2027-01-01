@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Add your shopping bills to Gringotts</title>
+<link rel="icon" href="icon-192.png">
+<!-- #150 step 1: the pages before Google's, opened from the email a Gringotts sends to another Gmail (src/OtherMail.gs omMail_).
+     Everything after the # stays in this browser: c the one-time code, m the Gmail it was sent to, n who asks, o=1 the person's own
+     second Gmail, p=1 pasted into a private tab, tab=1 from the helper when the wrong Gmail was open. Agreed: design/mockups/next/32-other-emails-2 and 3. -->
+<style>
+  :root { --bg: #F4F5F2; --surf: #fff; --inset: #F0F1EC; --line: #E3E5DE; --text: #11161A; --muted: #5A6260; --accent: #4FD1A5; --on: #0B1A14; --good: #0C7254; --bad: #C42B2B; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0E1114; --surf: #161A1E; --inset: #1D2227; --line: #262C32; --text: #E7ECEA; --muted: #9AA39F; --good: #4FD1A5; --bad: #F07A7A; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 Manrope, system-ui, sans-serif; }
+  main { max-width: 480px; min-height: 100vh; min-height: 100dvh; margin: 0 auto; padding: 18px 16px 28px; display: flex; flex-direction: column; gap: 14px; }
+  [hidden] { display: none !important; }
+  section { display: flex; flex-direction: column; gap: 14px; flex: 1; }
+  .top { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; }
+  h1 { font-size: 24px; line-height: 1.2; margin: 6px 0 0; overflow-wrap: anywhere; } h1:focus { outline: none; }
+  p { margin: 0; } .m { color: var(--muted); font-size: 15px; } b { overflow-wrap: anywhere; }
+  .card { background: var(--surf); border: 1px solid var(--line); border-radius: 20px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+  ul, ol { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; } ol { gap: 14px; }
+  ul li { display: flex; gap: 10px; align-items: flex-start; } ul li i { flex: none; width: 18px; font-style: normal; font-weight: 800; color: var(--good); } ul li.no i { color: var(--bad); }
+  ol .m { display: block; }
+  .big { font-size: 17px; font-weight: 700; }
+  button { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 52px; border: 0; border-radius: 12px; background: var(--accent); color: var(--on); font: 700 16px Manrope, system-ui, sans-serif; cursor: pointer; padding: 10px 16px; }
+  button.g { background: var(--inset); color: var(--text); } button.l { width: auto; align-self: flex-start; min-height: 44px; padding: 0; background: none; color: var(--good); }
+  button:focus-visible { outline: 2px solid var(--good); outline-offset: 2px; }
+  .foot { margin-top: auto; display: flex; gap: 10px; padding-top: 8px; }
+  #said { color: var(--good); font-weight: 600; } #said:empty { display: none; }
+  input { width: 100%; min-height: 48px; border: 1px solid var(--line); border-radius: 12px; background: var(--inset); color: var(--text); font: 14px ui-monospace, monospace; padding: 0 12px; }
+</style>
+</head>
+<body><main>
+  <div class="top"><img src="logo-still.svg" alt="" width="34" height="34">Gringotts</div>
+
+  <section id="s-what" hidden>
+    <h1 tabindex="-1"><span data-who="ask"></span></h1>
+    <p class="m" id="sure"></p>
+    <ul class="card">
+      <li><i aria-hidden="true">✓</i><span><b>Sent:</b> emails about orders and bills, from shops Gringotts knows, to <span data-who="vault"></span></span></li>
+      <li class="no"><i aria-hidden="true">✕</i><span><b>Never sent:</b> personal emails, bank emails, sign-in codes</span></li>
+      <li class="no"><i aria-hidden="true">✕</i><span>Nothing in your Gmail is changed or deleted</span></li>
+    </ul>
+    <div class="card" data-mail style="gap:2px"><span class="m">On Google’s page, the Gmail must be</span><span class="big" data-who="mail" style="overflow-wrap:anywhere"></span></div>
+    <button type="button" class="l" data-go="tab" data-theirs>Google shows another Gmail? ›</button>
+    <div class="foot"><button type="button" id="next">Next</button></div>
+  </section>
+
+  <section id="s-tab" hidden>
+    <h1 tabindex="-1">Use a private tab</h1>
+    <p class="m">So that Google opens <b data-who="mail">the Gmail the email came to</b> and no other.</p>
+    <button type="button" id="copy">1. Copy the link</button>
+    <p id="said" role="status"></p><input id="manual" readonly hidden aria-label="The link to copy">
+    <ol class="card">
+      <li><b>2. Open a private tab</b><span class="m" id="how"></span></li>
+      <li><b>3. Paste the link and open it</b><span class="m" id="paste"></span></li>
+      <li><b>4. Sign in as <span data-who="mail">the Gmail the email came to</span></b><span class="m">On Google’s own page. Have the password ready.</span></li>
+    </ol>
+    <p class="card">You do this once. When it says Connected, close the tab: it keeps working by itself, even with your phone off.</p>
+    <div class="foot"><button type="button" class="g" data-go="what">Back</button></div>
+  </section>
+
+  <section id="s-google" hidden>
+    <h1 tabindex="-1">What Google will show</h1>
+    <p class="m">Sign in if it asks. Then two pages from Google, and you’re back with Gringotts.</p>
+    <div class="card" style="gap:6px"><b>1. “Google hasn’t verified this app”</b><span>Tap <b>Advanced</b>, then <b>Go to Gringotts (unsafe)</b>.</span><span class="m">Google says this about any app it hasn’t checked. This one is made for family, not sold.</span></div>
+    <div class="card" style="gap:6px"><b>2. A list of permissions</b><span>Tick <b>all</b> of them, then <b>Continue</b>.</span><span class="m">Google’s words say it can read your email. Gringotts picks out only the emails from shops.</span></div>
+    <p class="m" data-mail>The Gmail must be <b data-who="mail"></b>.</p>
+    <div class="foot"><button type="button" class="g" data-go="what">Back</button><button type="button" id="google">Carry on to Google</button></div>
+  </section>
+
+  <section id="s-none" hidden>
+    <h1 tabindex="-1" id="noneH">This link isn’t complete</h1>
+    <p id="noneP">Open the link in the email from Gringotts again. If it was copied, copy all of it.</p>
+  </section>
+</main>
+<script>
+(function () {
+  const HELPER = 'https://script.google.com/macros/s/AKfycbzipwwy6OG5bOeRAx7AOI2JbA565GQR-flZOMu8t-2tclpACwCyOoJDtpWUJ3Jmpm7FRA/exec';   // the helper app's /exec link (helper/): written here by tools/helper-url.js. Empty: nobody can connect yet
+  var q = {}, $ = function (i) { return document.getElementById(i); }, all = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  location.hash.slice(1).split('&').forEach(function (x) { var i = x.indexOf('='); if (i > 0) try { q[x.slice(0, i)] = decodeURIComponent(x.slice(i + 1)); } catch (e) {} });
+  var code = /^[0-9a-f]{64}$/.test(q.c || '') ? q.c : '', mail = /^[^\s@]+@[^\s@]+$/.test(q.m || '') && q.m.length <= 100 ? q.m : '', own = q.o === '1', name = String(q.n || '').replace(/\s+/g, ' ').trim().slice(0, 40) || 'Someone';
+  var say = { ask: own ? 'Add this Gmail’s shopping bills' : name + ' wants to add your shopping bills', name: name, vault: name + '’s Gringotts', mail: mail };
+  all('[data-who]').forEach(function (e) { var v = say[e.getAttribute('data-who')]; if (v) e.textContent = v; });   // as text, never as HTML: anyone can write a link
+  if (!mail) all('[data-mail]').forEach(function (e) { e.hidden = true; });
+  $('sure').textContent = own ? 'Only go on if you asked for this yourself, in your own Gringotts (' + name + '’s).' : 'Only go on if you know ' + name + ' and expected this.';   // always says who: anyone can write a link
+  if (own) all('[data-theirs]').forEach(function (e) { e.hidden = true; });
+  var link = location.origin + location.pathname + '#c=' + code + (mail ? '&m=' + encodeURIComponent(mail) : '') + (q.n ? '&n=' + encodeURIComponent(name) : '') + (own ? '&o=1' : '') + '&p=1';
+  var ua = navigator.userAgent, apple = /iPhone|iPad|iPod/i.test(ua) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform || '')), phone = apple || /Android/i.test(ua);
+  $('how').textContent = apple ? 'In Safari: the tabs button, then Private, then +.' : /Android/i.test(ua) ? 'In Chrome: ⋮ at the top right, then New Incognito tab.' : 'In Chrome: ⋮ at the top right, then New Incognito window.';
+  $('paste').textContent = phone ? 'Touch and hold the address line, then Paste.' : 'Click the address line, paste, and press Enter.';
+  function show(s) { ['what', 'tab', 'google', 'none'].forEach(function (x) { $('s-' + x).hidden = x !== s; }); scrollTo(0, 0); var h = document.querySelector('#s-' + s + ' h1'); h.focus({ preventScroll: true }); }
+  all('[data-go]').forEach(function (b) { b.onclick = function () { show(b.getAttribute('data-go')); }; });
+  $('next').onclick = function () { show(own && q.p !== '1' ? 'tab' : 'google'); };
+  $('google').onclick = function () { location.href = HELPER + '?c=' + code; };
+  $('copy').onclick = function () {
+    var hand = function () { $('manual').hidden = false; $('manual').value = link; $('manual').focus(); $('manual').select(); $('said').textContent = 'Copy the link below yourself.'; };
+    try { navigator.clipboard.writeText(link).then(function () { $('said').textContent = 'Copied ✓'; }, hand); } catch (e) { hand(); }
+  };
+  if (!code) show('none');
+  else if (!HELPER) { $('noneH').textContent = 'Not open yet'; $('noneP').textContent = 'Adding another Gmail isn’t ready yet. Your link is fine: nothing was connected.'; show('none'); }
+  else show(q.tab === '1' ? 'tab' : q.p === '1' ? 'google' : 'what');
+})();
+</script>
+</body>
+</html>

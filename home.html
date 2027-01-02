@@ -456,7 +456,7 @@ $('sOwn').onclick=()=>{const e=$('sOwn');if(e.t)return;mark('Own');e.classList.a
 put($('grim'),'Grimnob','annoyed');$('grim').onclick=()=>poke($('grim'));
 
 // asking for a vault (#148, part 2): sent to the gate app, which emails the person who runs Gringotts
-const GATE='https://script.google.com/macros/s/AKfycby152px8w6FOVjGFpwF0oQNufk5jS4dk27_IY72P8Fg1EGwt7w9dywpvchBQuhXgNt3Zg/exec';   // written by tools/gate-url.js, with setup/Setup.gs
+const GATE='https://script.google.com/macros/s/AKfycbyd2I8PcdGrp8qZKjHI8RJir_IkaB84I79zUlIdrvpV4aSWRc0gbUWATDJdmcRyqZ13/exec';   // written by tools/gate-url.js, with setup/Setup.gs
 put($('askg'),'Grimnob','annoyed');put($('sentg'),'Ragglewort','sleepy');['askg','sentg'].forEach(i=>$(i).onclick=()=>poke($(i),$(i).previousElementSibling));
 $('askf').onsubmit=async e=>{e.preventDefault();const b=$('send'),err=$('askE');b.disabled=true;b.textContent='Sending…';err.textContent='';let r={};
   try{r=await(await fetch(GATE,{method:'POST',body:JSON.stringify({op:'ask',name:$('nm').value,email:$('em').value,website:$('website').value})})).json()}catch(x){}

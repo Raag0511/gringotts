@@ -80,7 +80,7 @@
 </main>
 <script>
 (function () {
-  const HELPER = 'https://script.google.com/macros/s/AKfycbzipwwy6OG5bOeRAx7AOI2JbA565GQR-flZOMu8t-2tclpACwCyOoJDtpWUJ3Jmpm7FRA/exec';   // the helper app's /exec link (helper/): written here by tools/helper-url.js. Empty: nobody can connect yet
+  const HELPER = 'https://script.google.com/macros/s/AKfycby8q6aLvSkltq-gjM9WQqGwnXMi3ISxpNdiptqC9Rp6AHIqI1hBSDkV7u77uxUMdLu2/exec';   // the helper app's /exec link (helper/): written here by tools/helper-url.js. Empty: nobody can connect yet
   var q = {}, $ = function (i) { return document.getElementById(i); }, all = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
   location.hash.slice(1).split('&').forEach(function (x) { var i = x.indexOf('='); if (i > 0) try { q[x.slice(0, i)] = decodeURIComponent(x.slice(i + 1)); } catch (e) {} });
   var code = /^[0-9a-f]{64}$/.test(q.c || '') ? q.c : '', mail = /^[^\s@]+@[^\s@]+$/.test(q.m || '') && q.m.length <= 100 ? q.m : '', own = q.o === '1', name = String(q.n || '').replace(/\s+/g, ' ').trim().slice(0, 40) || 'Someone';
